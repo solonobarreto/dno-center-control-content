@@ -15,9 +15,9 @@
   --border-ember-soft: #212126;
 
   /* Violeta = aba ativa / seleção; âmbar = sublinhado de título e "LV" */
-  --accent-flame: #b881fc;
-  --accent-flame-soft: rgba(184, 129, 252, 0.30);
-  --accent-ember: #9d63ee;
+  --accent-flame: #e5b045;
+  --accent-flame-soft: rgba(229, 176, 69, 0.30);
+  --accent-ember: #c9922e;
   --accent-gold: #f7a800;
   --accent-gold-soft: rgba(247, 168, 0, 0.30);
 
@@ -33,7 +33,7 @@
   --rarity-legend: #ff375f;
 
   --font-ui: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  --font-display: 'Cinzel', 'Segoe UI', serif;
+  --font-display: 'Exo 2', 'Segoe UI', sans-serif;
 }
 
 * {
@@ -77,7 +77,7 @@ body {
   font-family: var(--font-ui);
   background-color: var(--bg-void);
   background-image:
-    radial-gradient(ellipse 900px 420px at 50% -15%, rgba(184, 129, 252, 0.07), transparent 65%);
+    radial-gradient(ellipse 900px 420px at 50% -15%, rgba(229, 176, 69, 0.07), transparent 65%);
   color: var(--text-primary);
   padding: 0.6rem 1rem;
   min-height: 100vh;
@@ -180,7 +180,7 @@ body {
 }
 
 .brand h1 {
-  font-family: 'Cinzel', 'Segoe UI', serif;
+  font-family: 'Exo 2', 'Segoe UI', sans-serif;
   font-size: 2.05rem;
   color: var(--accent-gold);
   text-transform: uppercase;
@@ -190,7 +190,7 @@ body {
 }
 
 .brand h2 {
-  font-family: 'Cinzel', 'Segoe UI', serif;
+  font-family: 'Exo 2', 'Segoe UI', sans-serif;
   font-size: 1.05rem;
   color: var(--accent-flame);
   font-weight: 400;
@@ -542,7 +542,7 @@ body {
   justify-content: space-between;
   padding: 14px 16px;
   border-bottom: 1px solid var(--border-ember-soft);
-  font-family: 'Cinzel', serif;
+  font-family: 'Exo 2', serif;
   font-size: 13px;
   color: var(--accent-gold);
 }
@@ -683,7 +683,7 @@ tr.drag-over-bottom td {
 /* Table currently under the dragged row (drop destination) */
 .table-container.drop-active {
   border-color: var(--accent-flame);
-  box-shadow: 0 0 0 1px var(--accent-flame), 0 0 18px rgba(184, 129, 252, 0.25), 0 10px 24px rgba(0,0,0,0.45);
+  box-shadow: 0 0 0 1px var(--accent-flame), 0 0 18px rgba(229, 176, 69, 0.25), 0 10px 24px rgba(0,0,0,0.45);
 }
 
 /* Keep the grabbing cursor everywhere while a row is being dragged */
@@ -886,7 +886,7 @@ td.col-content {
   border: 1px solid var(--border-ember-soft);
   border-radius: 6px;
   padding: 2px;
-  box-shadow: inset 0 0 6px rgba(184, 129, 252, 0.08);
+  box-shadow: inset 0 0 6px rgba(229, 176, 69, 0.08);
 }
 
 .class-cell-wrapper img {
@@ -896,7 +896,7 @@ td.col-content {
 }
 
 /* Rótulo "Classe "Nick"" — nome da classe antes do nick, no estilo de uma
-   placa de nome temática: classe em Cinzel/dourado (mesma fonte dos títulos
+   placa de nome temática: classe em Exo 2/dourado (mesma fonte dos títulos
    do site), nick em itálico entre aspas, num tom pergaminho mais suave.
    Fica dentro do próprio .class-cell-content (que agora cresce até 140px
    para caber o texto), centralizado sobre o ícone por align-items — sem
@@ -918,7 +918,7 @@ td.col-content {
 }
 
 .class-nickname-class {
-  font-family: 'Cinzel', 'Segoe UI', serif;
+  font-family: 'Exo 2', 'Segoe UI', sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.2px;
@@ -1683,7 +1683,7 @@ td.col-content {
 }
 
 .manual-modal-header h3 {
-  font-family: 'Cinzel', 'Segoe UI', serif;
+  font-family: 'Exo 2', 'Segoe UI', sans-serif;
   color: var(--accent-gold);
   font-size: 1.1rem;
   letter-spacing: 0.5px;
@@ -1860,7 +1860,7 @@ td.col-content {
 }
 
 .side-menu-title {
-  font-family: 'Cinzel', 'Segoe UI', serif;
+  font-family: 'Exo 2', 'Segoe UI', sans-serif;
   color: var(--accent-gold);
   font-size: 1rem;
   letter-spacing: 1px;
@@ -1966,7 +1966,7 @@ td.col-content {
 }
 
 /* =========================================================
-   Cards do menu lateral: ícone em caixa, título em Cinzel (versalete)
+   Cards do menu lateral: ícone em caixa, título em Exo 2 (versalete)
    e legenda curta explicando o que cada item faz.
    ========================================================= */
 .side-menu-item.menu-card {
@@ -1992,7 +1992,7 @@ td.col-content {
 }
 .menu-card-title {
   margin-top: 14px;
-  font-family: var(--font-display, 'Cinzel', serif);
+  font-family: var(--font-display, 'Exo 2', serif);
   font-weight: 600;
   font-size: 0.95rem;
   letter-spacing: 0.5px;
@@ -2035,7 +2035,7 @@ td.col-content {
 }
 
 /* Botão "‹ Voltar": mesmo estilo do título "‹ Composition Buffs by Class"
-   (Cinzel, 0.85rem, seta que desliza no hover, linha divisória embaixo). */
+   (Exo 2, 0.85rem, seta que desliza no hover, linha divisória embaixo). */
 .side-menu-back {
   align-self: stretch;
   display: flex;
@@ -2046,7 +2046,7 @@ td.col-content {
   border: none;
   border-bottom: 1px solid var(--border-ember-soft);
   border-radius: 0;
-  font-family: var(--font-display, 'Cinzel', serif);
+  font-family: var(--font-display, 'Exo 2', serif);
   font-weight: 600;
   font-size: 0.85rem;
   letter-spacing: 0.5px;
@@ -2100,7 +2100,7 @@ td.col-content {
 }
 
 .guide-modal-header h3 {
-  font-family: 'Cinzel', serif;
+  font-family: 'Exo 2', serif;
   color: var(--accent-gold);
   font-size: 1.1rem;
   letter-spacing: 0.5px;
@@ -2244,7 +2244,7 @@ td.col-content {
   font-size: 0.85rem;
   margin: 0 0 8px;
   letter-spacing: 0.3px;
-  font-family: 'Cinzel', serif;
+  font-family: 'Exo 2', serif;
   color: var(--accent-gold);
 }
 
@@ -2369,18 +2369,18 @@ td.col-content {
 /* Rótulo do grupo "Flex" (Buffs Flex / Debuffs Flex), inline na mesma
    linha da classe, logo após o último ícone de skill normal. Mesma
    fonte/estilo do título "Criador de Composições" do modal
-   (.guide-modal-header h3): Cinzel dourado com leve letter-spacing.
+   (.guide-modal-header h3): Exo 2 dourado com leve letter-spacing.
    line-height igual à altura do ícone de skill (26px) faz o box de texto
    ter a MESMA altura do ícone ao lado, então o align-items:center do pai
    (.comp-flex-group) alinha os dois boxes com precisão. Fontes só-caixa-
-   -alta como a Cinzel costumam reservar espaço de descendente (letras
+   -alta como a Exo 2 costumam reservar espaço de descendente (letras
    como "g"/"y") que essa família nunca usa, deixando o glifo visualmente
    um pouco acima do centro do próprio box — --comp-caps-nudge corrige
    esse resíduo óptico (positivo empurra o texto pra baixo). Se ainda
    sobrar alguma coisa depois de testar no navegador real, é só ajustar
    esse valor (pelo DevTools dá pra sentir o número certo ao vivo). */
 .comp-class-buff-flex-label {
-  font-family: 'Cinzel', serif;
+  font-family: 'Exo 2', serif;
   color: var(--accent-gold);
   font-size: 0.78rem;
   letter-spacing: 0.5px;
@@ -2625,7 +2625,7 @@ td.col-content {
 }
 
 .guide-spirit-card h4 {
-  font-family: 'Cinzel', serif;
+  font-family: 'Exo 2', serif;
   color: var(--accent-flame);
   font-size: 0.85rem;
   margin-bottom: 8px;
@@ -2662,7 +2662,7 @@ td.col-content {
 .raid-section:last-child { border-bottom: none; }
 
 .raid-section h4 {
-  font-family: 'Cinzel', serif;
+  font-family: 'Exo 2', serif;
   color: var(--accent-flame);
   font-size: 1rem;
   margin-bottom: 10px;
@@ -2706,7 +2706,7 @@ td.col-content {
 }
 
 .tip-box {
-  background: rgba(184, 129, 252, 0.08);
+  background: rgba(229, 176, 69, 0.08);
   border: 1px solid var(--accent-flame-soft);
   border-radius: 5px;
   padding: 8px 10px;
@@ -2811,7 +2811,7 @@ td.col-content {
 }
 
 .progression-heading {
-  font-family: 'Cinzel', serif;
+  font-family: 'Exo 2', serif;
   color: var(--accent-gold);
   font-size: 0.95rem;
   text-align: center;
@@ -2915,7 +2915,7 @@ td.col-content {
 .leveling-range {
   flex-shrink: 0;
   min-width: 58px;
-  font-family: 'Cinzel', serif;
+  font-family: 'Exo 2', serif;
   color: var(--accent-gold);
   font-weight: 700;
   font-size: 12px;
@@ -2955,7 +2955,7 @@ span.rotation-boss-thumb {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Cinzel', serif;
+  font-family: 'Exo 2', serif;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -3186,7 +3186,7 @@ input:disabled {
   border: none;
   border-radius: 4px;
   color: var(--accent-gold);
-  font-family: 'Cinzel', 'Segoe UI', serif;
+  font-family: 'Exo 2', 'Segoe UI', sans-serif;
   font-size: 0.8rem;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -3194,7 +3194,7 @@ input:disabled {
 }
 
 .filter-section-head:hover {
-  background: rgba(184, 129, 252, 0.12);
+  background: rgba(229, 176, 69, 0.12);
 }
 
 .filter-chevron {
@@ -3231,7 +3231,7 @@ input:disabled {
 }
 
 .filter-option:hover {
-  background: rgba(184, 129, 252, 0.12);
+  background: rgba(229, 176, 69, 0.12);
   color: var(--accent-gold);
 }
 
@@ -3505,7 +3505,7 @@ html.js-cursor-on .class-nickname[contenteditable] {
 .col-mode-title {
   padding: 6px 10px;
   color: var(--accent-gold);
-  font-family: 'Cinzel', 'Segoe UI', serif;
+  font-family: 'Exo 2', 'Segoe UI', sans-serif;
   font-size: 0.75rem;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -3527,7 +3527,7 @@ html.js-cursor-on .class-nickname[contenteditable] {
 }
 
 .col-mode-option:hover {
-  background: rgba(184, 129, 252, 0.12);
+  background: rgba(229, 176, 69, 0.12);
   color: var(--accent-gold);
 }
 
@@ -3721,7 +3721,7 @@ th.col-content .content-face {
 .ap-result-title {
   /* Mesma fonte/estilo do título "Criador de Grupos" (.guide-modal-header h3) */
   margin: 0 0 8px;
-  font-family: 'Cinzel', serif;
+  font-family: 'Exo 2', serif;
   font-size: 1.1rem;
   letter-spacing: 0.5px;
   color: var(--accent-gold);
@@ -3873,11 +3873,11 @@ th.col-content .content-face {
 }
 
 /* Classe "nickname" no Criador de Grupos (resultado e histórico): mesmo layout do rótulo da coluna Classe
-   da tabela (Saleana "Loretta"): classe em Cinzel dourado/negrito e nick em itálico entre aspas, na mesma linha.
+   da tabela (Saleana "Loretta"): classe em Exo 2 dourado/negrito e nick em itálico entre aspas, na mesma linha.
    Tamanho da classe = tamanho do título do histórico (11px). */
 .ap-nick-label { display: flex; align-items: baseline; justify-content: flex-start; gap: 3px; min-width: 0; overflow: hidden; }
 .ap-nick-class {
-  font-family: 'Cinzel', 'Segoe UI', serif;
+  font-family: 'Exo 2', 'Segoe UI', sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.2px;
@@ -3953,7 +3953,7 @@ th.col-content .content-face {
 /* =========================================================
    Tema Dragon Nest Origins (site oficial) — camada final
    Tipografia do site:
-   - Títulos e nomes ........ Cinzel, branco (#edeff5), sem caixa-alta forçada
+   - Títulos e nomes ........ Exo 2, branco (#edeff5), sem caixa-alta forçada
    - Rótulos / classes ...... Inter, MAIÚSCULAS, espaçamento largo, cinza (#a59fb0)
    - Destaques (LV, traço) .. Inter/âmbar (#f7a800)
    - Abas / botões .......... Inter 600, MAIÚSCULAS nas abas
@@ -3975,7 +3975,7 @@ th.col-content .content-face {
   border-bottom: 1px solid var(--border-ember-soft);
 }
 
-/* ---------- Títulos: Cinzel branco + traço âmbar ---------- */
+/* ---------- Títulos: Exo 2 branco + traço âmbar ---------- */
 .brand h1 {
   font-family: var(--font-display);
   font-weight: 600; font-size: 1.7rem;
@@ -4078,7 +4078,7 @@ th {
 em, i, .ap-note, [class*="subtitle"], [class*="note"] { font-style: normal; }
 
 :focus-visible { outline: 2px solid var(--accent-flame); outline-offset: 2px; }
-::selection { background: rgba(184, 129, 252, 0.35); color: #fff; }
+::selection { background: rgba(229, 176, 69, 0.35); color: #fff; }
 
 /* ---------- Correção do desfoque no hover dos botões da célula de classe ----------
    O hover usa transform: scale(). Sem isto, só NO HOVER o botão vira uma camada própria do
@@ -4160,7 +4160,7 @@ em, i, .ap-note, [class*="subtitle"], [class*="note"] { font-style: normal; }
   text-shadow: none;
 }
 
-/* Nickname = nome do personagem no site: Cinzel branco, sem itálico */
+/* Nickname = nome do personagem no site: Exo 2 branco, sem itálico */
 .class-nickname-name {
   font-family: var(--font-display);
   font-size: 0.72rem;
@@ -4175,13 +4175,13 @@ em, i, .ap-note, [class*="subtitle"], [class*="note"] { font-style: normal; }
 /* Ícone da classe: caixa escura do site + neon roxo ao redor */
 .class-cell-wrapper {
   background: #05040a;
-  border: 1px solid rgba(184, 129, 252, 0.55);
+  border: 1px solid rgba(229, 176, 69, 0.55);
   border-radius: 8px;
   box-shadow:
-    0 0 0 1px rgba(184, 129, 252, 0.18),
-    0 0 8px 1px rgba(184, 129, 252, 0.45),
-    0 0 16px 2px rgba(184, 129, 252, 0.22),
-    inset 0 0 8px rgba(184, 129, 252, 0.18);
+    0 0 0 1px rgba(229, 176, 69, 0.18),
+    0 0 8px 1px rgba(229, 176, 69, 0.45),
+    0 0 16px 2px rgba(229, 176, 69, 0.22),
+    inset 0 0 8px rgba(229, 176, 69, 0.18);
 }
 
 /* =========================================================
@@ -4329,7 +4329,7 @@ em, i, .ap-note, [class*="subtitle"], [class*="note"] { font-style: normal; }
   display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--accent-flame);
   border-radius: 50%;
-  background: rgba(184, 129, 252, 0.10);
+  background: rgba(229, 176, 69, 0.10);
   color: var(--accent-flame);
   font-size: 11px; font-weight: 700;
 }
