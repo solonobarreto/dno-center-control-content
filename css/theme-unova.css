@@ -391,12 +391,7 @@ html.is-shooting .btn-add-content-mini { background-color: transparent !importan
 .side-menu-item { transition: background .2s, color .2s, padding-left .2s; }
 .side-menu-item:hover { padding-left: calc(var(--side-item-pad, 16px) + 4px); }
 
-@media (prefers-reduced-motion: reduce) {
-  .manual-modal, .guide-modal, .modal, .leveling-modal, .freedom-modal, .fd-pass-box, .dropdown-menu, .filter-panel, .nick-popover, .region-panel,
-  .modal-overlay, .side-menu-item, .side-menu-header, .manual-modal::after, .guide-modal::after, .modal::after,
-  .leveling-modal::after, .freedom-modal::after, .fd-pass-box::after { animation: none !important; }
-  .manual-modal, .guide-modal, .modal, .leveling-modal, .freedom-modal, .fd-pass-box { transform: none !important; opacity: 1 !important; }
-}
+
 /* captura de tela (is-shooting) também corta animações: garante que nada fique fora da tela/invisível */
 html.is-shooting .manual-modal, html.is-shooting .guide-modal, html.is-shooting .modal,
 html.is-shooting .leveling-modal, html.is-shooting .freedom-modal { transform: none !important; opacity: 1 !important; }
@@ -484,12 +479,9 @@ tr.hud-row-in .class-cell-wrapper img { animation: hudReactor .8s cubic-bezier(.
 /* abertura da aplicação: as tabelas "ligam" uma vez */
 .table-container { animation: hudTableOpen .9s linear .1s both; transform-origin: 0% 50%; }
 
-/* captura de tela e quem prefere menos movimento: sem animações */
+/* captura de tela: sem animações. (O "reduzir movimento" do sistema NÃO desliga mais os efeitos de janela: foi pedido que sempre animem.) */
 html.is-shooting *, html.is-shooting *::before, html.is-shooting *::after { animation: none !important; }
-@media (prefers-reduced-motion: reduce) {
-  tr.hud-row-in td, tr.hud-row-in .class-cell-wrapper img, .hud-chip-in, .hud-done-pulse, .gear-bubble.hud-bubble-in,
-  .gear-flyout-menu, .content-dropdown-mini, .gear-flyout-item, .content-item-mini, .gear-enhance-btn, .table-container { animation: none !important; }
-}
+
 
 
 /* =========================================================
@@ -561,7 +553,7 @@ html.events-view .content-flip-inner { will-change: transform; }
 
 /* ---------- 2) Abertura das tabelas: mesmo gesto dos módulos (ponto → linha → expande) ---------- */
 
-@media (prefers-reduced-motion: reduce) { .table-container { animation: none !important; } }
+
 
 /* ---------- 3) Colocação de uma classe na tabela: "materialização" holográfica ---------- */
 /* a linha é revelada da esquerda para a direita, célula por célula, acompanhando o feixe de varredura */
@@ -603,7 +595,7 @@ tr.hud-row-in .class-cell-wrapper img { animation: hudAssemble .95s cubic-bezier
   box-shadow: 0 0 8px 1px rgba(112,224,240,.95); will-change: transform, opacity; }
 .hud-particle.gold { background: var(--u-gold); box-shadow: 0 0 8px 1px rgba(242,182,50,.95); }
 html.is-shooting .hud-lock, html.is-shooting .hud-scan, html.is-shooting .hud-particle, html.is-shooting .hud-ripple, html.is-shooting .hud-summon { display: none !important; }
-@media (prefers-reduced-motion: reduce) { .hud-lock, .hud-scan, .hud-particle { display: none !important; } }
+
 
 /* ---------- 4) Cursor: agora são cursores nativos temáticos (img/cursor-hud*.svg), definidos em css/style.css ---------- */
 
@@ -646,4 +638,4 @@ html.is-shooting .hud-lock, html.is-shooting .hud-scan, html.is-shooting .hud-pa
 .hud-win-icon img { width: 46px; height: 46px; display: block; object-fit: contain; }
 .hud-win-nick { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .06em; color: var(--u-text); white-space: nowrap; text-shadow: 0 0 8px rgba(112,224,240,.6); }
 html.is-shooting .hud-win { display: none !important; }
-@media (prefers-reduced-motion: reduce) { .hud-win { display: none !important; } }
+

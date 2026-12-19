@@ -75,7 +75,7 @@
     }).observe(document.documentElement, { childList: true, subtree: true });
   })();
 
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  /* (de propósito NÃO respeita "reduzir movimento" do sistema: os efeitos de janela foram pedidos e o Windows com animações desligadas os escondia) */
 
   var ready = false;
   setTimeout(function () { ready = true; }, 2000);
@@ -211,6 +211,63 @@
     a.onfinish = arrive;
     setTimeout(arrive, FLIGHT + 500);                           // segurança: nunca trava o efeito seguinte
   }
+
+
+  /* ---------- Fechar uma janela (X, clique fora, Esc): a folha gira fechando e volta para o lado esquerdo ----------
+     Os módulos fecham com classList.add("hidden") (display:none, instantâneo). Aqui, ao ver isso, o "hidden" é tirado
+     na hora (antes da tela pintar), a animação de fechamento roda e só no fim o "hidden" volta. Se o módulo for
+     reaberto no meio do fechamento, o fechamento é cancelado. */
+  var CLOSE_MS = 650;
+  var BOX_SEL = ".guide-modal, .manual-modal, .leveling-modal, .freedom-modal, .fd-pass-box, .modal";
+  function tfc(x, ry) { return "perspective(1500px) translateX(" + x + "vw) rotateY(" + ry + "deg)"; }
+  function closeOverlay(ov) {
+    if (ov.__hudClosing) return;
+    var boxes = Array.prototype.filter.call(ov.querySelectorAll(BOX_SEL), function (b) { return !b.parentElement.closest(BOX_SEL); });
+    if (!boxes.length || document.documentElement.classList.contains("is-shooting")) return;
+    ov.__hudClosing = true;
+    ov.classList.remove("hidden");                       // mantém visível durante a animação
+    ov.style.pointerEvents = "none";
+    var anims = boxes.map(function (b) {
+      b.style.transformOrigin = "0% 50%";
+      return b.animate([
+        { transform: "none", opacity: 1, filter: "brightness(1)", offset: 0, easing: "cubic-bezier(.4,0,.6,1)" },
+        { transform: tfc(0, 88), opacity: 1, filter: "brightness(1.8)", offset: .55, easing: "cubic-bezier(.5,0,.8,.4)" },
+        { transform: tfc(-58, 88), opacity: 0, filter: "brightness(2.2)", offset: 1 }
+      ], { duration: CLOSE_MS, fill: "forwards" });
+    });
+    var bg = ov.animate([{ opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0 }], { duration: CLOSE_MS, fill: "forwards" });
+    function finish() {
+      if (!ov.__hudClosing) return;
+      ov.__hudClosing = false;
+      ov.style.pointerEvents = "";
+      anims.forEach(function (a) { a.cancel(); }); bg.cancel();
+      boxes.forEach(function (b) { b.style.transformOrigin = ""; });
+      ov.classList.add("hidden");
+      ov.__hudIgnore = true;                             // essa mutação é nossa: não reiniciar o fechamento
+    }
+    bg.onfinish = finish;
+    setTimeout(finish, CLOSE_MS + 150);
+    // reaberto durante o fechamento (a animação de abertura recomeça): cancela o fechamento
+    boxes.forEach(function (b) {
+      b.addEventListener("animationstart", function once() {
+        b.removeEventListener("animationstart", once);
+        if (!ov.__hudClosing) return;
+        ov.__hudClosing = false; ov.style.pointerEvents = "";
+        anims.forEach(function (a) { a.cancel(); }); bg.cancel();
+        b.style.transformOrigin = "";
+      });
+    });
+  }
+  new MutationObserver(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      var ov = list[i].target;
+      if (!ov.classList || !ov.classList.contains("modal-overlay")) continue;
+      var was = /(^|\s)hidden(\s|$)/.test(list[i].oldValue || "");
+      var now = ov.classList.contains("hidden");
+      if (ov.__hudIgnore) { ov.__hudIgnore = false; continue; }
+      if (!was && now && ready) closeOverlay(ov);
+    }
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
 
   new MutationObserver(function (list) {
     if (!ready) return;
