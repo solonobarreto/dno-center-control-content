@@ -249,12 +249,41 @@
     ], { duration: 650, easing: "ease-out", fill: "both" });
     a.onfinish = function () { p.remove(); };
   }
+  /* Abertura em CANUDO: duas hastes finas (HUD) chegam da esquerda fechadas e deitadas, param no centro, giram para a vertical
+     e se afastam para os lados revelando a janela (clip-path). Tempo total: SCROLL_MS. */
+  var SCROLL_MS = 2100;
+  function scrollOpen(ov, box, first) {
+    var oc = ov.getBoundingClientRect(), cx = oc.left + oc.width / 2, cy = oc.top + oc.height / 2;
+    var H = box.offsetHeight, W = box.offsetWidth;
+    if (!H || !W) return;
+    var off = -(cx + H / 2 + 20), D = W / 2, rods = [];
+    [-1, 1].forEach(function (s) {
+      var r = document.createElement("div");
+      r.className = "hud-rod"; r.setAttribute("data-html2canvas-ignore", "");
+      r.style.cssText = "left:" + (cx - H / 2) + "px;top:" + cy + "px;width:" + H + "px";
+      document.body.appendChild(r); rods.push(r);
+      r.animate([
+        { transform: "translateX(" + off + "px) rotate(0deg)", opacity: 1, offset: 0, easing: "cubic-bezier(.22,.7,.25,1)" },
+        { transform: "translateX(0) rotate(0deg)", opacity: 1, offset: .38, easing: "cubic-bezier(.5,0,.3,1)" },
+        { transform: "translateX(0) rotate(90deg)", opacity: 1, offset: .56, easing: "cubic-bezier(.55,0,.2,1)" },
+        { transform: "translateX(" + (s * D) + "px) rotate(90deg)", opacity: 1, offset: .94 },
+        { transform: "translateX(" + (s * D) + "px) rotate(90deg)", opacity: 0, offset: 1 }
+      ], { duration: SCROLL_MS, fill: "both" });
+    });
+    function cleanup() { rods.forEach(function (r) { if (r.parentNode) r.parentNode.removeChild(r); }); }
+    var a = box.animate([
+      { clipPath: "inset(0 50% 0 50%)", offset: 0 },
+      { clipPath: "inset(0 50% 0 50%)", offset: .56, easing: "cubic-bezier(.55,0,.2,1)" },
+      { clipPath: "inset(0 0 0 0)", offset: .94 }, { clipPath: "inset(0 0 0 0)", offset: 1 }
+    ], { duration: SCROLL_MS, fill: "backwards" });
+    a.onfinish = function () { cleanup(); if (first) pulseBehind(ov, box); };
+    setTimeout(cleanup, SCROLL_MS + 400);
+  }
   function openOverlay(ov) {
     if (document.documentElement.classList.contains("is-shooting")) return;
     boxesOf(ov).forEach(function (box, i) {
       Array.prototype.forEach.call(box.querySelectorAll(":scope > .hud-track"), function (n) { n.remove(); });
-      var leaves = makeLeaves(box);
-      swingOpen(leaves, 220, OPEN_MS - 220, function () { if (i === 0) pulseBehind(ov, box); });
+      scrollOpen(ov, box, i === 0);
     });
   }
   function closeOverlay(ov) {

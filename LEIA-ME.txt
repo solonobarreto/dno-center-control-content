@@ -48,3 +48,14 @@ Voltar ao visual anterior: remova a linha <link ... theme-unova.css> do index.ht
    da própria janela (.hud-track recorta). Tempo: OPEN_MS em js/hud-fx.js. Sem rotação/dobradiça.
 3) Ponteiro: removidos os colchetes ("mira") dos cursores cursor-hud-point.svg e cursor-hud-press.svg; a borda dourada agora existe só na ponta.
 4) Tom: folhas e pulsação usam a cor/transparência dos painéis (.hud-leaf / .hud-pulse em css/theme-unova.css), sem o azul forte e o brilho ciano.
+
+---- Revisão 11 ----
+1) Cursor: voltou ao modelo anterior (cursor-hud-point.svg e cursor-hud-press.svg originais, com os colchetes).
+2) Cabeçalho: +2 px de altura (min-height 84 -> 86 px em css/theme-origins.css).
+3) Correção: as janelas do Guide ficavam presas à esquerda (o @keyframes hudExpand não zerava o transform da regra antiga do guide-modal). Corrigido em css/theme-unova.css.
+   O novo efeito de abertura em canudo aguarda aprovação da simulação antes de ser aplicado.
+
+---- Revisão 12 ----
+Abertura das janelas em CANUDO (aprovada na simulação): hastes finas estilo HUD (.hud-rod em css/theme-unova.css) chegam da esquerda deitadas,
+param no centro, giram para a vertical e se afastam para os lados revelando a janela. Duração: SCROLL_MS em js/hud-fx.js (2100 ms).
+Fechamento continua só apagando. A janela da classe nova (summon) mantém as folhas deslizantes.

@@ -626,7 +626,7 @@ html.is-shooting .hud-win { display: none !important; }
    ========================================================= */
 /* Janela de casa de DUAS FOLHAS: o painel aparece com as folhas fechadas por cima e elas abrem do centro para fora,
    girando nas dobradiças das laterais em direção a quem olha (as folhas são criadas por js/hud-fx.js). */
-@keyframes hudExpand { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hudExpand { from { opacity: 0; } to { opacity: 1; transform: none; } }
 @keyframes hudTableOpen { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
 
 /* trilho que recorta as folhas (janela de correr) */
@@ -645,3 +645,16 @@ html.is-shooting .hud-win { display: none !important; }
 .hud-pulse { position: absolute; pointer-events: none; box-sizing: border-box; border: 1px solid var(--u-line); border-radius: 3px;
   box-shadow: 0 0 14px rgba(47,107,255,.35); will-change: transform, opacity; }
 html.is-shooting .hud-track, html.is-shooting .hud-pulse { display: none !important; }
+
+
+/* Haste do canudo (abertura das janelas): fina, estilo HUD — vidro azul com marcas, fio central brilhante e pontas douradas */
+.hud-rod {
+  position: fixed; z-index: 30000; height: 6px; margin-top: -3px; box-sizing: border-box; pointer-events: none; opacity: 0;
+  border: 1px solid rgba(112,224,240,.85); border-radius: 3px; will-change: transform, opacity;
+  background: repeating-linear-gradient(90deg, rgba(112,224,240,.5) 0 1px, transparent 1px 9px), rgba(10,31,143,.55);
+  box-shadow: 0 0 8px rgba(112,224,240,.75), 0 0 20px rgba(47,107,255,.45);
+}
+.hud-rod::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -.5px; background: #e9fdff; box-shadow: 0 0 5px var(--u-cyan); }
+.hud-rod::after { content: ""; position: absolute; left: -3px; right: -3px; top: -4px; bottom: -4px;
+  background: linear-gradient(var(--u-gold), var(--u-gold)) left / 2px 100% no-repeat, linear-gradient(var(--u-gold), var(--u-gold)) right / 2px 100% no-repeat; }
+html.is-shooting .hud-rod { display: none !important; }

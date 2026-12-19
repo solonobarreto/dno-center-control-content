@@ -323,7 +323,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .header-left { flex: none; }
 
 /* ---- Cabeçalho mais alto (continua fixo no topo) ---- */
-.header { height: auto; min-height: 84px; padding-top: 8px; padding-bottom: 8px; margin-bottom: 16px; align-items: center; }
+.header { height: auto; min-height: 86px; padding-top: 8px; padding-bottom: 8px; margin-bottom: 16px; align-items: center; }
 
 /* ---- Canto direito em duas linhas: informações em cima, botões embaixo ---- */
 .header-actions { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; margin-left: auto; min-width: 0; }
