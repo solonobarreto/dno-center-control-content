@@ -57,23 +57,22 @@ body::before {
   background: linear-gradient(180deg, rgba(10,26,84,.94), rgba(3,9,34,.94));
   border-bottom: 1px solid var(--u-line);
   box-shadow: 0 10px 34px rgba(20,60,200,.28), inset 0 -1px 0 rgba(112,224,240,.12);
-  backdrop-filter: blur(6px);
 }
-.header::after {                      /* feixe de varredura percorrendo a base */
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
-  background: linear-gradient(90deg, transparent 0, var(--u-cyan) 18%, var(--u-gold) 50%, var(--u-cyan) 82%, transparent 100%) 0 0/34% 100% no-repeat;
-  filter: drop-shadow(0 0 4px var(--u-cyan)); animation: hudSweep 6s linear infinite;
+.header::after {                      /* feixe de varredura percorrendo a base (apenas transform = GPU) */
+  content: ""; position: absolute; left: 0; width: 34%; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0, var(--u-cyan) 22%, var(--u-gold) 50%, var(--u-cyan) 78%, transparent 100%);
+  box-shadow: 0 0 6px rgba(112,224,240,.7); will-change: transform; animation: hudSweep 6s linear infinite;
 }
-@keyframes hudSweep { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+@keyframes hudSweep { from { transform: translateX(-100%); } to { transform: translateX(194%); } }
 
 /* Logo = avatar do Unova dentro de um "reator" com anéis girando */
 .brand-logo {
   position: relative; width: 52px; height: 52px; border-radius: 50%; box-shadow: none;
   background: url(../img/unova-avatar.png) center/cover no-repeat, #0a1f8f;
   outline: 2px solid #07123f; outline-offset: 0;
-  filter: drop-shadow(0 0 8px rgba(47,107,255,.85));
+  box-shadow: 0 0 12px rgba(47,107,255,.85);
 }
-.brand-logo::before, .brand-logo::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.brand-logo::before, .brand-logo::after { will-change: transform; content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
 .brand-logo::before { inset: -5px; border: 1px dashed rgba(112,224,240,.75); animation: hudSpin 18s linear infinite; }
 .brand-logo::after  { inset: -8px; border: 2px solid transparent; border-top-color: var(--u-gold); border-right-color: rgba(242,182,50,.35); animation: hudSpin 5s linear infinite reverse; }
 @keyframes hudSpin { to { transform: rotate(360deg); } }
@@ -132,8 +131,7 @@ body::before {
 /* ---------- Painéis de vidro com cantoneiras ---------- */
 .table-container, .manual-modal, .guide-modal, .modal, .region-panel, .filter-panel, .dropdown-menu, .nick-popover {
   background: var(--u-panel); border: 1px solid var(--u-line); border-radius: 2px; position: relative;
-  box-shadow: inset 0 0 44px rgba(20,60,200,.14), 0 0 26px rgba(20,60,200,.2);
-  backdrop-filter: blur(5px);
+  box-shadow: inset 0 0 30px rgba(20,60,200,.14), 0 0 18px rgba(20,60,200,.2);
 }
 .dropdown-menu, .filter-panel, .nick-popover, .region-panel { position: absolute; }
 .region-panel { position: fixed; }
@@ -141,7 +139,7 @@ body::before {
   content: ""; position: absolute; inset: -1px; pointer-events: none; background: var(--brackets); z-index: 3;
   filter: drop-shadow(0 0 4px rgba(112,224,240,.9));
 }
-.modal-overlay { background: rgba(1,4,16,.78); backdrop-filter: blur(3px); }
+.modal-overlay { background: rgba(1,4,16,.86); }
 
 /* ---------- Tabelas ---------- */
 th {
@@ -181,7 +179,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--u-cyan); box-sha
 .btn, .btn-backup { font-family: 'Rajdhani', sans-serif; font-weight: 700; letter-spacing: .06em; }
 
 /* ---------- Menu lateral ---------- */
-.side-menu-overlay { background: rgba(1,4,16,.72); backdrop-filter: blur(2px); }
+.side-menu-overlay { background: rgba(1,4,16,.8); }
 .side-menu {
   background: linear-gradient(180deg, rgba(8,20,68,.97), rgba(2,6,24,.98)); border-right: 1px solid var(--u-cyan);
   box-shadow: 0 0 46px rgba(47,107,255,.55), inset -1px 0 0 rgba(112,224,240,.25);
@@ -370,16 +368,16 @@ html.is-shooting .btn-add-content-mini { background-color: transparent !importan
   72%  { opacity: .7; } 100% { opacity: 1; transform: none; filter: none; }
 }
 @keyframes hudScan { 0% { top: -2px; opacity: 0; } 12% { opacity: .9; } 100% { top: 100%; opacity: 0; } }
-@keyframes hudOverlayIn { from { opacity: 0; backdrop-filter: blur(0); } to { opacity: 1; backdrop-filter: blur(3px); } }
+@keyframes hudOverlayIn { from { opacity: 0; } to { opacity: 1; } }
 
 .modal-overlay:not(.hidden) { animation: hudOverlayIn .28s ease-out both; }
-.manual-modal, .guide-modal, .modal, .leveling-modal, .freedom-modal, .fd-pass-box { animation: hudBoot .55s cubic-bezier(.2,.8,.2,1) both; }
+.manual-modal, .guide-modal, .modal, .leveling-modal, .freedom-modal, .fd-pass-box { animation: hudExpand .85s cubic-bezier(.2,.8,.2,1) both; transform-origin: 50% 50%; }
 .dropdown-menu, .filter-panel, .nick-popover, .region-panel { animation: hudDrop .26s cubic-bezier(.2,.8,.2,1) both; }
 .leveling-modal, .fd-pass-box { position: relative; }
 .manual-modal::after, .guide-modal::after, .modal::after, .leveling-modal::after, .freedom-modal::after, .fd-pass-box::after {            /* feixe de varredura descendo uma vez */
   content: ""; position: absolute; left: 0; right: 0; height: 2px; top: -2px; pointer-events: none; z-index: 4;
   background: linear-gradient(90deg, transparent, var(--u-cyan), transparent); filter: drop-shadow(0 0 6px var(--u-cyan));
-  animation: hudScan .7s ease-out .1s 1 both;
+  animation: hudScan .75s ease-out .45s 1 both;
 }
 /* menu lateral: desliza com um "snap" de energia e os itens acendem em sequência */
 .side-menu-overlay:not(.hidden) .side-menu { transition: transform .45s cubic-bezier(.16,.9,.2,1), box-shadow .45s; }
@@ -492,3 +490,73 @@ html.is-shooting *, html.is-shooting *::before, html.is-shooting *::after { anim
   tr.hud-row-in td, tr.hud-row-in .class-cell-wrapper img, .hud-chip-in, .hud-done-pulse, .gear-bubble.hud-bubble-in,
   .gear-flyout-menu, .content-dropdown-mini, .gear-flyout-item, .content-item-mini, .gear-enhance-btn, .table-container { animation: none !important; }
 }
+
+
+/* =========================================================
+   Unova HUD — revisão 6
+   ========================================================= */
+
+/* 1) Rótulo "Classe Nick": tamanho único. Antes, rótulos longos (.nick-long) caíam numa regra do style.css
+      (0.52rem / 0.64rem) e os curtos numa do tema (11px / 15px) — daí a mistura de minúsculos e gigantes. */
+.class-nickname .class-nickname-name,
+.class-nickname.nick-long .class-nickname-name {
+  font-family: 'Rajdhani', sans-serif; font-style: normal; font-weight: 700; font-size: 12.5px; line-height: 1.15;
+  letter-spacing: .03em; color: var(--u-text);
+}
+.class-nickname .class-nickname-class,
+.class-nickname.nick-long .class-nickname-class {
+  font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 9px; line-height: 1.15; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--u-cyan); opacity: .85;
+}
+
+/* 2) Discord centralizado: .header-stats > :first-child herdava padding-left:14px e empurrava o ícone */
+.header-stats > .btn-discord { padding: 0 !important; margin: 0 8px 0 0 !important; width: 32px; height: 28px; }
+.btn-discord svg { display: block; margin: auto; }
+
+/* 3) Abertura dos módulos: janela "holográfica" — ponto de luz, linha horizontal, expansão vertical + anel de energia.
+      Só transform/opacity (rodam na GPU). */
+@keyframes hudExpand {
+  0%   { opacity: 0; transform: scale(.015, .004); }
+  10%  { opacity: 1; transform: scale(.015, .004); }                 /* ponto de luz */
+  42%  { opacity: 1; transform: scale(1, .006); }                    /* estica em linha */
+  80%  { opacity: 1; transform: scale(1, 1); }                       /* abre na vertical */
+  86%  { opacity: .82; transform: none; } 92% { opacity: 1; } 96% { opacity: .92; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hudRing {
+  0%   { opacity: .9; transform: scale(.2); }
+  100% { opacity: 0; transform: scale(5.5); }
+}
+.modal-overlay:not(.hidden)::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%;
+  border: 2px solid var(--u-cyan); box-shadow: 0 0 22px rgba(112,224,240,.8), inset 0 0 18px rgba(112,224,240,.5);
+  pointer-events: none; will-change: transform; animation: hudRing .8s ease-out both;
+}
+
+/* 4) A "mão" que traz a classe até a tabela (criada por js/hud-fx.js) */
+.hud-summon { position: fixed; left: 0; top: 0; z-index: 30000; pointer-events: none; will-change: transform, opacity; }
+.hud-summon-icon {
+  position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; border-radius: 50%; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle, rgba(47,107,255,.55), rgba(5,12,40,.92) 70%); border: 1px solid var(--u-cyan);
+  box-shadow: 0 0 14px rgba(112,224,240,.85);
+}
+.hud-summon-icon img { width: 26px; height: 26px; object-fit: contain; filter: var(--icon-filter); }
+.hud-summon-hand { position: absolute; left: 4px; top: 6px; width: 30px; height: 30px; color: var(--u-gold); filter: drop-shadow(0 0 5px rgba(242,182,50,.9)); }
+.hud-ripple {
+  position: fixed; left: 0; top: 0; z-index: 29999; pointer-events: none; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+  border: 2px solid var(--u-cyan); box-shadow: 0 0 14px rgba(112,224,240,.9); will-change: transform, opacity;
+}
+tr.hud-row-in td { animation-delay: var(--hud-delay, 0s); }
+tr.hud-row-in td.cell-class { animation-delay: var(--hud-delay, 0s), var(--hud-delay, 0s); }
+tr.hud-row-in .class-cell-wrapper img { animation-delay: calc(var(--hud-delay, 0s) + .12s); }
+
+/* 5) Performance: camadas de composição por linha (will-change) custavam memória e travavam a rolagem */
+.btn-gear-mini, .btn-add-content-mini, .btn-remove-row, .gear-bubble, .class-nickname, .class-cell-wrapper {
+  will-change: auto; backface-visibility: visible; -webkit-backface-visibility: visible;
+}
+.content-flip-inner { will-change: auto; }
+html.events-view .content-flip-inner { will-change: transform; }
+
+/* o rótulo não passa por baixo dos botões ⇄ e × (ficam no canto superior direito da célula) */
+.class-nickname { right: 42px; }

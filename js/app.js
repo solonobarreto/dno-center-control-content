@@ -4586,7 +4586,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.addEventListener("transitionend", schedule, true);
   document.addEventListener("animationend", schedule, true);
-  setInterval(schedule, 500); // rede de segurança (fontes/imagens que terminam de carregar, etc.)
+  setInterval(schedule, 1500); // rede de segurança (fontes/imagens que terminam de carregar, etc.)
   schedule();
 });
 
