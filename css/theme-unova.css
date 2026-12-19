@@ -58,11 +58,7 @@ body::before {
   border-bottom: 1px solid var(--u-line);
   box-shadow: 0 10px 34px rgba(20,60,200,.28), inset 0 -1px 0 rgba(112,224,240,.12);
 }
-.header::after {                      /* feixe de varredura percorrendo a base (apenas transform = GPU) */
-  content: ""; position: absolute; left: 0; width: 34%; bottom: -1px; height: 2px; pointer-events: none;
-  background: linear-gradient(90deg, transparent 0, var(--u-cyan) 22%, var(--u-gold) 50%, var(--u-cyan) 78%, transparent 100%);
-  box-shadow: 0 0 6px rgba(112,224,240,.7); will-change: transform; animation: hudSweep 6s linear infinite;
-}
+.header::after { content: none; }   /* (linha colorida de varredura removida: mantém o cabeçalho padrão) */
 @keyframes hudSweep { from { transform: translateX(-100%); } to { transform: translateX(194%); } }
 
 /* Logo = avatar do Unova dentro de um "reator" com anéis girando */
@@ -371,14 +367,10 @@ html.is-shooting .btn-add-content-mini { background-color: transparent !importan
 @keyframes hudOverlayIn { from { opacity: 0; } to { opacity: 1; } }
 
 .modal-overlay:not(.hidden) { animation: hudOverlayIn .28s ease-out both; }
-.manual-modal, .guide-modal, .modal, .leveling-modal, .freedom-modal, .fd-pass-box { animation: hudExpand 1.15s linear both; transform-origin: 0% 50%; }
+.manual-modal, .guide-modal, .modal, .leveling-modal, .freedom-modal, .fd-pass-box { animation: hudExpand .4s ease-out both; }
 .dropdown-menu, .filter-panel, .nick-popover, .region-panel { animation: hudDrop .26s cubic-bezier(.2,.8,.2,1) both; }
 .leveling-modal, .fd-pass-box { position: relative; }
-.manual-modal::after, .guide-modal::after, .modal::after, .leveling-modal::after, .freedom-modal::after, .fd-pass-box::after {            /* feixe de varredura descendo uma vez */
-  content: ""; position: absolute; left: 0; right: 0; height: 2px; top: -2px; pointer-events: none; z-index: 4;
-  background: linear-gradient(90deg, transparent, var(--u-cyan), transparent); filter: drop-shadow(0 0 6px var(--u-cyan));
-  animation: hudScan .75s ease-out .45s 1 both;
-}
+/* (feixe colorido que descia nas janelas removido) */
 /* menu lateral: desliza com um "snap" de energia e os itens acendem em sequência */
 .side-menu-overlay:not(.hidden) .side-menu { transition: transform .45s cubic-bezier(.16,.9,.2,1), box-shadow .45s; }
 .side-menu-overlay:not(.hidden) .side-menu-item, .side-menu-overlay:not(.hidden) .side-menu-header { animation: hudItemIn .42s ease-out both; }
@@ -477,7 +469,7 @@ tr.hud-row-in .class-cell-wrapper img { animation: hudReactor .8s cubic-bezier(.
 .gear-enhance-btn:nth-child(4n+2) { animation-delay: .03s; } .gear-enhance-btn:nth-child(4n+3) { animation-delay: .06s; } .gear-enhance-btn:nth-child(4n) { animation-delay: .09s; }
 
 /* abertura da aplicação: as tabelas "ligam" uma vez */
-.table-container { animation: hudTableOpen .9s linear .1s both; transform-origin: 0% 50%; }
+.table-container { animation: hudTableOpen .6s ease-out .1s both; }
 
 /* captura de tela: sem animações. (O "reduzir movimento" do sistema NÃO desliga mais os efeitos de janela: foi pedido que sempre animem.) */
 html.is-shooting *, html.is-shooting *::before, html.is-shooting *::after { animation: none !important; }
@@ -608,21 +600,9 @@ html.is-shooting .hud-lock, html.is-shooting .hud-scan, html.is-shooting .hud-pa
    O módulo chega do lado esquerdo da tela já "fechado" (de lado, como uma folha de janela vista de perfil),
    para no lugar e a folha gira na dobradiça da esquerda até ficar aberta de frente, com um pequeno
    balanço no final e um clarão de vidro que apaga. Só transform/opacity/filter. */
-@keyframes hudExpand {
-  0%   { opacity: 0; transform: perspective(1500px) translateX(-58vw) rotateY(88deg); filter: brightness(2.4); animation-timing-function: cubic-bezier(.2,.75,.25,1); }
-  8%   { opacity: 1; }
-  40%  { opacity: 1; transform: perspective(1500px) translateX(0) rotateY(88deg); filter: brightness(2); animation-timing-function: cubic-bezier(.35,0,.15,1); }
-  78%  { opacity: 1; transform: perspective(1500px) translateX(0) rotateY(-5deg); filter: brightness(1.3); animation-timing-function: ease-in-out; }
-  90%  { transform: perspective(1500px) translateX(0) rotateY(2deg); filter: brightness(1.08); animation-timing-function: ease-in-out; }
-  100% { opacity: 1; transform: none; filter: none; }
-}
+
 /* tabelas: só a folha girando na dobradiça (sem filtro: a tabela é grande e cheia de linhas) */
-@keyframes hudTableOpen {
-  0%   { opacity: 0; transform: perspective(1500px) rotateY(88deg); animation-timing-function: cubic-bezier(.3,.7,.2,1); }
-  12%  { opacity: 1; }
-  80%  { opacity: 1; transform: perspective(1500px) rotateY(-3deg); animation-timing-function: ease-in-out; }
-  100% { opacity: 1; transform: none; }
-}
+
 
 /* ---------- Classe nova na tabela: a "janela" que vem da esquerda e abre sobre a linha (criada por js/hud-fx.js) ---------- */
 .hud-win {
@@ -639,3 +619,29 @@ html.is-shooting .hud-lock, html.is-shooting .hud-scan, html.is-shooting .hud-pa
 .hud-win-nick { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .06em; color: var(--u-text); white-space: nowrap; text-shadow: 0 0 8px rgba(112,224,240,.6); }
 html.is-shooting .hud-win { display: none !important; }
 
+
+
+/* =========================================================
+   Unova HUD — revisão 9
+   ========================================================= */
+/* Janela de casa de DUAS FOLHAS: o painel aparece com as folhas fechadas por cima e elas abrem do centro para fora,
+   girando nas dobradiças das laterais em direção a quem olha (as folhas são criadas por js/hud-fx.js). */
+@keyframes hudExpand { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes hudTableOpen { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+
+.hud-leaf {
+  position: absolute; top: 0; bottom: 0; width: 50.4%; z-index: 20; pointer-events: none; box-sizing: border-box;
+  background:
+    linear-gradient(rgba(112,224,240,.5), rgba(112,224,240,.5)) center / 100% 1px no-repeat,
+    linear-gradient(135deg, rgba(24,66,210,.9), rgba(5,12,40,.97) 62%);
+  border: 1px solid var(--u-cyan); border-radius: 2px;
+  box-shadow: inset 0 0 0 5px rgba(5,12,40,.9), inset 0 0 0 6px rgba(112,224,240,.45), inset 0 0 26px rgba(112,224,240,.3);
+  will-change: transform, opacity;
+}
+.hud-leaf.l { left: 0; transform-origin: 0% 50%; }
+.hud-leaf.r { right: 0; transform-origin: 100% 50%; }
+
+/* uma pulsação atrás da janela quando termina de abrir */
+.hud-pulse { position: absolute; pointer-events: none; box-sizing: border-box; border: 2px solid var(--u-cyan); border-radius: 3px;
+  box-shadow: 0 0 22px rgba(112,224,240,.75), inset 0 0 18px rgba(112,224,240,.45); will-change: transform, opacity; }
+html.is-shooting .hud-leaf, html.is-shooting .hud-pulse { display: none !important; }

@@ -34,3 +34,10 @@ Voltar ao visual anterior: remova a linha <link ... theme-unova.css> do index.ht
 5) Dark Avenger: o ícone escuro é reprocessado no canvas (só a arte é clareada) e recebe o mesmo fundo/anel/filtro dos outros.
    Ajuste fino em js/hud-fx.js: DARK_FLOOR e DARK_RANGE. Se abrir o site por file://, o navegador bloqueia o canvas e vale o filtro de reserva
    (#hud-lift); em hospedagem normal (Cloudflare) o ajuste principal funciona.
+
+---- Revisão 9 ----
+1) Fechamento: sem a "fatia" de perfil (eram as linhas azuis). As duas folhas voltam a fechar sobre a janela e o conjunto se apaga.
+2) Pulsação: ao terminar de abrir, 1 pulsação sai por trás da janela (.hud-pulse em css/theme-unova.css; pulseBehind em js/hud-fx.js).
+3) Abertura: janela de casa de duas folhas, de dentro pra fora (as folhas abrem do centro girando nas dobradiças laterais).
+   Tempos em js/hud-fx.js: OPEN_MS, CLOSE_LEAF, CLOSE_FADE, SWING. Classe nova: a janela chega com as folhas fechadas e abre sobre a linha.
+4) Removidos: a linha colorida que percorria o cabeçalho e o feixe que descia nas janelas.

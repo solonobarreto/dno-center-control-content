@@ -92,7 +92,6 @@
   /* ---------- Classe nova: uma "janela" vem da esquerda da tela até a linha, abre e revela a linha + "trava" holográfica ----------
      Só dispara quando a linha nasce de uma ação do usuário (botão Add / Enter no popover de nick);
      importar backup, trocar classe etc. continuam só com o efeito de linha. */
-  var FLIGHT = 1150;       // ms: desliza da esquerda (fechada) + gira abrindo
   var addStamp = 0, addFrom = null, flying = false;
 
   function markAdd() {
@@ -188,73 +187,116 @@
     var nk = el("hud-win-nick", win);
     nk.textContent = nick ? nick.innerText.replace(/\s+/g, " ").trim() : "";
 
-    // a linha real só "liga" quando a janela termina de abrir
-    var reveal = Math.round(FLIGHT * 0.72);
+    // a linha real só "liga" quando as folhas já estão abrindo
+    var SLIDE = 650, OPEN = 650, END = SLIDE + OPEN;
+    var reveal = Math.round(SLIDE + OPEN * 0.55);
     tr.style.setProperty("--hud-delay", reveal + "ms");
     fx(tr, "hud-row-in", 1500 + reveal);
     setTimeout(function () { tr.style.removeProperty("--hud-delay"); }, 1600 + reveal);
 
-    var off = r.left + Math.min(r.width, 360) + 60;            // começa totalmente fora, à esquerda
-    function tf(x, ry) { return "perspective(1500px) translateX(" + x + "px) rotateY(" + ry + "deg)"; }
-    var a = win.animate([
-      { transform: tf(-off, 88), opacity: 0, offset: 0,   easing: "cubic-bezier(.2,.75,.25,1)" },
-      { transform: tf(-off * .86, 88), opacity: 1, offset: .08, easing: "cubic-bezier(.2,.75,.25,1)" },
-      { transform: tf(0, 88), opacity: 1, offset: .42,    easing: "cubic-bezier(.35,0,.15,1)" },
-      { transform: tf(0, -5), opacity: 1, offset: .74,    easing: "ease-in-out" },
-      { transform: tf(0, 2),  opacity: 1, offset: .86,    easing: "ease-in-out" },
-      { transform: tf(0, 0),  opacity: 1, offset: .94 },
-      { transform: tf(0, 0),  opacity: 0, offset: 1 }
-    ], { duration: FLIGHT, fill: "both" });
+    var W = Math.min(r.width, 360), off = r.left + W + 60;
+    var leaves = makeLeaves(win);                              // chega com as folhas FECHADAS, depois elas abrem do centro para fora
+    win.animate([
+      { transform: "translateX(" + (-off) + "px)", easing: "cubic-bezier(.2,.75,.25,1)" },
+      { transform: "translateX(0)" }
+    ], { duration: SLIDE, fill: "both" });
+    swingOpen(leaves, SLIDE, OPEN);
+    var fa = win.animate([{ opacity: 1 }, { opacity: 1, offset: (END + 120) / (END + 420) }, { opacity: 0 }], { duration: END + 420, fill: "both" });
     var done = false;
     function arrive() { if (done) return; done = true; flying = false; win.remove(); }
-    setTimeout(function () { lockOn(tr); }, Math.round(FLIGHT * 0.78));
-    a.onfinish = arrive;
-    setTimeout(arrive, FLIGHT + 500);                           // segurança: nunca trava o efeito seguinte
+    setTimeout(function () { lockOn(tr); }, Math.round(SLIDE + OPEN * 0.8));
+    fa.onfinish = arrive;
+    setTimeout(arrive, END + 900);                           // segurança: nunca trava o efeito seguinte
   }
 
 
-  /* ---------- Fechar uma janela (X, clique fora, Esc): a folha gira fechando e volta para o lado esquerdo ----------
-     Os módulos fecham com classList.add("hidden") (display:none, instantâneo). Aqui, ao ver isso, o "hidden" é tirado
-     na hora (antes da tela pintar), a animação de fechamento roda e só no fim o "hidden" volta. Se o módulo for
-     reaberto no meio do fechamento, o fechamento é cancelado. */
-  var CLOSE_MS = 650;
+  /* ---------- Janela de casa de duas folhas (abrir / fechar) + pulsação ----------
+     ABRIR: o painel aparece com as duas folhas fechadas por cima; elas abrem do centro para fora, girando nas
+            dobradiças das laterais em direção a quem olha; ao terminar, uma pulsação sai por trás da janela.
+     FECHAR: as folhas voltam a fechar sobre o painel e o conjunto se apaga (sem nenhuma fatia de perfil).
+     Os módulos fecham com classList.add("hidden") (display:none, instantâneo): ao ver isso o "hidden" é tirado na
+     hora (antes da tela pintar), a animação roda e só no fim o "hidden" volta. Reabrir no meio cancela o fechamento. */
+  var OPEN_MS = 700, CLOSE_LEAF = 380, CLOSE_FADE = 260, SWING = 112;
   var BOX_SEL = ".guide-modal, .manual-modal, .leveling-modal, .freedom-modal, .fd-pass-box, .modal";
-  function tfc(x, ry) { return "perspective(1500px) translateX(" + x + "vw) rotateY(" + ry + "deg)"; }
+  function persp(ry) { return "perspective(1400px) rotateY(" + ry + "deg)"; }
+  function boxesOf(ov) {
+    return Array.prototype.filter.call(ov.querySelectorAll(BOX_SEL), function (b) { return !b.parentElement.closest(BOX_SEL); });
+  }
+  function makeLeaves(host) {
+    var l = document.createElement("div"), r = document.createElement("div");
+    l.className = "hud-leaf l"; r.className = "hud-leaf r";
+    l.setAttribute("data-html2canvas-ignore", ""); r.setAttribute("data-html2canvas-ignore", "");
+    host.appendChild(l); host.appendChild(r);
+    return [l, r];
+  }
+  // abre as folhas (retorna a animação da última, para encadear)
+  function swingOpen(leaves, delay, dur, done) {
+    var A = leaves[0].animate([
+      { transform: persp(0), opacity: 1, offset: 0 }, { transform: persp(-SWING * .8), opacity: 1, offset: .75 }, { transform: persp(-SWING), opacity: 0, offset: 1 }
+    ], { duration: dur, delay: delay, easing: "cubic-bezier(.45,0,.2,1)", fill: "both" });
+    var B = leaves[1].animate([
+      { transform: persp(0), opacity: 1, offset: 0 }, { transform: persp(SWING * .8), opacity: 1, offset: .75 }, { transform: persp(SWING), opacity: 0, offset: 1 }
+    ], { duration: dur, delay: delay, easing: "cubic-bezier(.45,0,.2,1)", fill: "both" });
+    B.onfinish = function () { leaves.forEach(function (n) { n.remove(); }); if (done) done(); };
+    return [A, B];
+  }
+  function pulseBehind(ov, box) {
+    var rc = box.getBoundingClientRect(); if (!rc.width) return;
+    var p = document.createElement("div");
+    p.className = "hud-pulse"; p.setAttribute("data-html2canvas-ignore", "");
+    p.style.cssText = "left:" + rc.left + "px;top:" + rc.top + "px;width:" + rc.width + "px;height:" + rc.height + "px";
+    ov.insertBefore(p, ov.firstChild);                           // primeiro filho: fica ATRÁS da janela
+    var a = p.animate([
+      { transform: "scale(1)", opacity: .9 }, { transform: "scale(1.06, 1.08)", opacity: 0 }
+    ], { duration: 650, easing: "ease-out", fill: "both" });
+    a.onfinish = function () { p.remove(); };
+  }
+  function openOverlay(ov) {
+    if (document.documentElement.classList.contains("is-shooting")) return;
+    boxesOf(ov).forEach(function (box, i) {
+      Array.prototype.forEach.call(box.querySelectorAll(":scope > .hud-leaf"), function (n) { n.remove(); });
+      var leaves = makeLeaves(box);
+      swingOpen(leaves, 220, OPEN_MS - 220, function () { if (i === 0) pulseBehind(ov, box); });
+    });
+  }
   function closeOverlay(ov) {
     if (ov.__hudClosing) return;
-    var boxes = Array.prototype.filter.call(ov.querySelectorAll(BOX_SEL), function (b) { return !b.parentElement.closest(BOX_SEL); });
+    var boxes = boxesOf(ov);
     if (!boxes.length || document.documentElement.classList.contains("is-shooting")) return;
     ov.__hudClosing = true;
     ov.classList.remove("hidden");                       // mantém visível durante a animação
     ov.style.pointerEvents = "none";
-    var anims = boxes.map(function (b) {
-      b.style.transformOrigin = "0% 50%";
-      return b.animate([
-        { transform: "none", opacity: 1, filter: "brightness(1)", offset: 0, easing: "cubic-bezier(.4,0,.6,1)" },
-        { transform: tfc(0, 88), opacity: 1, filter: "brightness(1.8)", offset: .55, easing: "cubic-bezier(.5,0,.8,.4)" },
-        { transform: tfc(-58, 88), opacity: 0, filter: "brightness(2.2)", offset: 1 }
-      ], { duration: CLOSE_MS, fill: "forwards" });
+    var made = [];
+    boxes.forEach(function (box) {
+      Array.prototype.forEach.call(box.querySelectorAll(":scope > .hud-leaf"), function (n) { n.remove(); });
+      var lv = makeLeaves(box); made.push(lv);
+      lv[0].animate([{ transform: persp(-SWING), opacity: 0 }, { transform: persp(-SWING * .8), opacity: 1, offset: .25 }, { transform: persp(0), opacity: 1 }],
+        { duration: CLOSE_LEAF, easing: "cubic-bezier(.4,0,.55,1)", fill: "both" });
+      lv[1].animate([{ transform: persp(SWING), opacity: 0 }, { transform: persp(SWING * .8), opacity: 1, offset: .25 }, { transform: persp(0), opacity: 1 }],
+        { duration: CLOSE_LEAF, easing: "cubic-bezier(.4,0,.55,1)", fill: "both" });
     });
-    var bg = ov.animate([{ opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0 }], { duration: CLOSE_MS, fill: "forwards" });
+    var total = CLOSE_LEAF + CLOSE_FADE;
+    var fade = ov.animate([{ opacity: 1 }, { opacity: 1, offset: CLOSE_LEAF / total }, { opacity: 0 }], { duration: total, fill: "both" });
+    function cleanup() {
+      ov.style.pointerEvents = "";
+      fade.cancel();
+      made.forEach(function (lv) { lv.forEach(function (n) { n.remove(); }); });
+    }
     function finish() {
       if (!ov.__hudClosing) return;
       ov.__hudClosing = false;
-      ov.style.pointerEvents = "";
-      anims.forEach(function (a) { a.cancel(); }); bg.cancel();
-      boxes.forEach(function (b) { b.style.transformOrigin = ""; });
-      ov.classList.add("hidden");
+      cleanup();
       ov.__hudIgnore = true;                             // essa mutação é nossa: não reiniciar o fechamento
+      ov.classList.add("hidden");
     }
-    bg.onfinish = finish;
-    setTimeout(finish, CLOSE_MS + 150);
+    fade.onfinish = finish;
+    setTimeout(finish, total + 150);
     // reaberto durante o fechamento (a animação de abertura recomeça): cancela o fechamento
     boxes.forEach(function (b) {
       b.addEventListener("animationstart", function once() {
         b.removeEventListener("animationstart", once);
         if (!ov.__hudClosing) return;
-        ov.__hudClosing = false; ov.style.pointerEvents = "";
-        anims.forEach(function (a) { a.cancel(); }); bg.cancel();
-        b.style.transformOrigin = "";
+        ov.__hudClosing = false; cleanup();
       });
     });
   }
@@ -265,7 +307,9 @@
       var was = /(^|\s)hidden(\s|$)/.test(list[i].oldValue || "");
       var now = ov.classList.contains("hidden");
       if (ov.__hudIgnore) { ov.__hudIgnore = false; continue; }
-      if (!was && now && ready) closeOverlay(ov);
+      if (!ready) continue;
+      if (!was && now) closeOverlay(ov);
+      else if (was && !now) openOverlay(ov);
     }
   }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
 
