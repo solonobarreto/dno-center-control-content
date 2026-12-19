@@ -626,22 +626,22 @@ html.is-shooting .hud-win { display: none !important; }
    ========================================================= */
 /* Janela de casa de DUAS FOLHAS: o painel aparece com as folhas fechadas por cima e elas abrem do centro para fora,
    girando nas dobradiças das laterais em direção a quem olha (as folhas são criadas por js/hud-fx.js). */
-@keyframes hudExpand { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes hudExpand { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hudTableOpen { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
 
+/* trilho que recorta as folhas (janela de correr) */
+.hud-track { position: absolute; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; border-radius: inherit; }
+/* folhas no tom do painel (mesma cor/transparência das janelas), sem brilho ciano forte */
 .hud-leaf {
-  position: absolute; top: 0; bottom: 0; width: 50.4%; z-index: 20; pointer-events: none; box-sizing: border-box;
-  background:
-    linear-gradient(rgba(112,224,240,.5), rgba(112,224,240,.5)) center / 100% 1px no-repeat,
-    linear-gradient(135deg, rgba(24,66,210,.9), rgba(5,12,40,.97) 62%);
-  border: 1px solid var(--u-cyan); border-radius: 2px;
-  box-shadow: inset 0 0 0 5px rgba(5,12,40,.9), inset 0 0 0 6px rgba(112,224,240,.45), inset 0 0 26px rgba(112,224,240,.3);
-  will-change: transform, opacity;
+  position: absolute; top: 0; bottom: 0; width: 50.5%; box-sizing: border-box; pointer-events: none;
+  background: linear-gradient(180deg, rgba(8,18,56,.97), rgba(4,10,34,.98));
+  border: 1px solid var(--u-line);
+  will-change: transform;
 }
-.hud-leaf.l { left: 0; transform-origin: 0% 50%; }
-.hud-leaf.r { right: 0; transform-origin: 100% 50%; }
+.hud-leaf.l { left: 0; border-right-color: rgba(70,130,255,.55); }
+.hud-leaf.r { right: 0; border-left-color: rgba(70,130,255,.55); }
 
-/* uma pulsação atrás da janela quando termina de abrir */
-.hud-pulse { position: absolute; pointer-events: none; box-sizing: border-box; border: 2px solid var(--u-cyan); border-radius: 3px;
-  box-shadow: 0 0 22px rgba(112,224,240,.75), inset 0 0 18px rgba(112,224,240,.45); will-change: transform, opacity; }
-html.is-shooting .hud-leaf, html.is-shooting .hud-pulse { display: none !important; }
+/* uma pulsação discreta atrás da janela quando termina de abrir */
+.hud-pulse { position: absolute; pointer-events: none; box-sizing: border-box; border: 1px solid var(--u-line); border-radius: 3px;
+  box-shadow: 0 0 14px rgba(47,107,255,.35); will-change: transform, opacity; }
+html.is-shooting .hud-track, html.is-shooting .hud-pulse { display: none !important; }

@@ -216,28 +216,26 @@
      FECHAR: as folhas voltam a fechar sobre o painel e o conjunto se apaga (sem nenhuma fatia de perfil).
      Os módulos fecham com classList.add("hidden") (display:none, instantâneo): ao ver isso o "hidden" é tirado na
      hora (antes da tela pintar), a animação roda e só no fim o "hidden" volta. Reabrir no meio cancela o fechamento. */
-  var OPEN_MS = 700, CLOSE_LEAF = 380, CLOSE_FADE = 260, SWING = 112;
+  var OPEN_MS = 700, CLOSE_FADE = 220;
   var BOX_SEL = ".guide-modal, .manual-modal, .leveling-modal, .freedom-modal, .fd-pass-box, .modal";
-  function persp(ry) { return "perspective(1400px) rotateY(" + ry + "deg)"; }
-  function boxesOf(ov) {
+    function boxesOf(ov) {
     return Array.prototype.filter.call(ov.querySelectorAll(BOX_SEL), function (b) { return !b.parentElement.closest(BOX_SEL); });
   }
   function makeLeaves(host) {
-    var l = document.createElement("div"), r = document.createElement("div");
-    l.className = "hud-leaf l"; r.className = "hud-leaf r";
-    l.setAttribute("data-html2canvas-ignore", ""); r.setAttribute("data-html2canvas-ignore", "");
-    host.appendChild(l); host.appendChild(r);
+    /* trilho: caixa que recorta as folhas, para elas deslizarem para dentro das laterais sem sair da janela */
+    var t = document.createElement("div"), l = document.createElement("div"), r = document.createElement("div");
+    t.className = "hud-track"; l.className = "hud-leaf l"; r.className = "hud-leaf r";
+    t.setAttribute("data-html2canvas-ignore", "");
+    t.appendChild(l); t.appendChild(r); host.appendChild(t);
     return [l, r];
   }
-  // abre as folhas (retorna a animação da última, para encadear)
+  function dropLeaves(leaves) { var t = leaves[0].parentNode; if (t && t.parentNode) t.parentNode.removeChild(t); }
+  // janela de correr: as duas folhas deslizam em sentidos opostos, cada uma para a sua lateral (retorna as animações)
   function swingOpen(leaves, delay, dur, done) {
-    var A = leaves[0].animate([
-      { transform: persp(0), opacity: 1, offset: 0 }, { transform: persp(-SWING * .8), opacity: 1, offset: .75 }, { transform: persp(-SWING), opacity: 0, offset: 1 }
-    ], { duration: dur, delay: delay, easing: "cubic-bezier(.45,0,.2,1)", fill: "both" });
-    var B = leaves[1].animate([
-      { transform: persp(0), opacity: 1, offset: 0 }, { transform: persp(SWING * .8), opacity: 1, offset: .75 }, { transform: persp(SWING), opacity: 0, offset: 1 }
-    ], { duration: dur, delay: delay, easing: "cubic-bezier(.45,0,.2,1)", fill: "both" });
-    B.onfinish = function () { leaves.forEach(function (n) { n.remove(); }); if (done) done(); };
+    var ease = "cubic-bezier(.65,0,.25,1)";
+    var A = leaves[0].animate([{ transform: "translateX(0)" }, { transform: "translateX(-101%)" }], { duration: dur, delay: delay, easing: ease, fill: "both" });
+    var B = leaves[1].animate([{ transform: "translateX(0)" }, { transform: "translateX(101%)" }], { duration: dur, delay: delay, easing: ease, fill: "both" });
+    B.onfinish = function () { dropLeaves(leaves); if (done) done(); };
     return [A, B];
   }
   function pulseBehind(ov, box) {
@@ -254,7 +252,7 @@
   function openOverlay(ov) {
     if (document.documentElement.classList.contains("is-shooting")) return;
     boxesOf(ov).forEach(function (box, i) {
-      Array.prototype.forEach.call(box.querySelectorAll(":scope > .hud-leaf"), function (n) { n.remove(); });
+      Array.prototype.forEach.call(box.querySelectorAll(":scope > .hud-track"), function (n) { n.remove(); });
       var leaves = makeLeaves(box);
       swingOpen(leaves, 220, OPEN_MS - 220, function () { if (i === 0) pulseBehind(ov, box); });
     });
@@ -266,21 +264,12 @@
     ov.__hudClosing = true;
     ov.classList.remove("hidden");                       // mantém visível durante a animação
     ov.style.pointerEvents = "none";
-    var made = [];
-    boxes.forEach(function (box) {
-      Array.prototype.forEach.call(box.querySelectorAll(":scope > .hud-leaf"), function (n) { n.remove(); });
-      var lv = makeLeaves(box); made.push(lv);
-      lv[0].animate([{ transform: persp(-SWING), opacity: 0 }, { transform: persp(-SWING * .8), opacity: 1, offset: .25 }, { transform: persp(0), opacity: 1 }],
-        { duration: CLOSE_LEAF, easing: "cubic-bezier(.4,0,.55,1)", fill: "both" });
-      lv[1].animate([{ transform: persp(SWING), opacity: 0 }, { transform: persp(SWING * .8), opacity: 1, offset: .25 }, { transform: persp(0), opacity: 1 }],
-        { duration: CLOSE_LEAF, easing: "cubic-bezier(.4,0,.55,1)", fill: "both" });
-    });
-    var total = CLOSE_LEAF + CLOSE_FADE;
-    var fade = ov.animate([{ opacity: 1 }, { opacity: 1, offset: CLOSE_LEAF / total }, { opacity: 0 }], { duration: total, fill: "both" });
+    var made = [];                                       // fechar = só apagar (nenhuma folha/linha aparece no fechamento)
+    var total = CLOSE_FADE;
+    var fade = ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: total, easing: "ease-in", fill: "both" });
     function cleanup() {
       ov.style.pointerEvents = "";
       fade.cancel();
-      made.forEach(function (lv) { lv.forEach(function (n) { n.remove(); }); });
     }
     function finish() {
       if (!ov.__hudClosing) return;

@@ -41,3 +41,10 @@ Voltar ao visual anterior: remova a linha <link ... theme-unova.css> do index.ht
 3) Abertura: janela de casa de duas folhas, de dentro pra fora (as folhas abrem do centro girando nas dobradiças laterais).
    Tempos em js/hud-fx.js: OPEN_MS, CLOSE_LEAF, CLOSE_FADE, SWING. Classe nova: a janela chega com as folhas fechadas e abre sobre a linha.
 4) Removidos: a linha colorida que percorria o cabeçalho e o feixe que descia nas janelas.
+
+---- Revisão 10 ----
+1) Fechamento: nenhuma folha/linha azul aparece mais ao fechar; a janela só se apaga (CLOSE_FADE em js/hud-fx.js).
+2) Abertura: agora é janela de CORRER (trilho): as duas folhas deslizam na horizontal, cada uma para a sua lateral, e saem pelas bordas
+   da própria janela (.hud-track recorta). Tempo: OPEN_MS em js/hud-fx.js. Sem rotação/dobradiça.
+3) Ponteiro: removidos os colchetes ("mira") dos cursores cursor-hud-point.svg e cursor-hud-press.svg; a borda dourada agora existe só na ponta.
+4) Tom: folhas e pulsação usam a cor/transparência dos painéis (.hud-leaf / .hud-pulse em css/theme-unova.css), sem o azul forte e o brilho ciano.
