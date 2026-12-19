@@ -4,11 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>App Dragon Nest Origins</title>
-  <meta name="theme-color" content="#1a1817">
-  <link rel="icon" href="img/navegador.png">
+  <meta name="theme-color" content="#050c26">
+  <link rel="icon" type="image/png" sizes="64x64" href="img/unova-favicon-64.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/unova-icon-192.png">
+  <link rel="apple-touch-icon" href="img/unova-icon-192.png">
       <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css?v=20261120">
   <link rel="stylesheet" href="css/theme-origins.css?v=20261215">
+  <link rel="stylesheet" href="css/theme-unova.css?v=20261219">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
 <body>
@@ -27,19 +30,18 @@
         </div>
         <span class="author" data-i18n="author">Created by Loretta</span>
       </div>
-      <nav class="top-nav" id="topNav" aria-label="Atalhos">
-        <a href="#" class="top-nav-link" data-proxy="openGuideBtn" data-i18n="guide">Guia</a>
-        <a href="#" class="top-nav-link" data-proxy="openCompMakerBtn" data-i18n="compMaker">Criador de Composições</a>
-        <a href="#" class="top-nav-link" data-proxy="openAutoPartyBtn" data-i18n="autoParty">Criador de Grupos</a>
-        <a href="#" class="top-nav-link" data-proxy="openFreedomBtn">Freedom</a>
-        <a href="#" class="top-nav-link" data-proxy="openManualFromMenuBtn" data-i18n="manual">Manual</a>
-      </nav>
     </div>
 
     <div class="header-actions">
+      <div class="header-stats">
       <div class="server-clock" id="serverClock" title="Server time (UTC+2)">
         <span class="server-clock-label">Server time</span>
         <span class="server-clock-value" id="serverClockValue">--:--</span>
+      </div>
+      <div class="reset-timer" id="resetTimer" data-i18n-title="resetTimerNote" title="Todo sábado às 09:00 (Horário do Servidor)">
+        <span class="reset-timer-label" data-i18n="resetTimerLabel">Reset de Conteúdo em</span>
+        <span class="reset-timer-value" id="resetTimerValue">—</span>
+        <span class="reset-timer-note" data-i18n="resetTimerNote">Todo sábado às 09:00 (Horário do Servidor)</span>
       </div>
       <div class="online-counter" id="onlineCounter" title="Usuários online agora — clique para ver por região">
         <span class="online-dot"></span>
@@ -54,20 +56,17 @@
         <span class="stat-counter-value" id="dailyAvgValue">—</span>
         <span class="stat-counter-label" data-i18n="dailyAvgAccessLabel">Média diária de acessos</span>
       </div>
-      <div class="reset-timer" id="resetTimer" data-i18n-title="resetTimerNote" title="Todo sábado às 09:00 (Horário do Servidor)">
-        <span class="reset-timer-label" data-i18n="resetTimerLabel">Reset de Conteúdo em</span>
-        <span class="reset-timer-value" id="resetTimerValue">—</span>
-        <span class="reset-timer-note" data-i18n="resetTimerNote">Todo sábado às 09:00 (Horário do Servidor)</span>
       </div>
+      <div class="header-tools">
       <span class="backup-label" data-i18n="backup">Backup</span>
-      <button id="exportBtn" class="btn btn-backup" data-i18n-title="exportTitle" title="Export all data to a file">⭳ <span data-i18n="export">Export</span></button>
-      <button id="importBtn" class="btn btn-backup" data-i18n-title="importTitle" title="Import data from a file">⭱ <span data-i18n="import">Import</span></button>
-      <input type="file" id="importFileInput" accept="application/json" class="hidden">
       <button id="autoSaveToggleBtn" class="btn btn-autosave" title="Auto-save: desativado" aria-label="Auto-save" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
         <span class="autosave-label" data-i18n="autoSave">Auto</span>
         <span class="autosave-status-dot"></span>
       </button>
+      <button id="importBtn" class="btn btn-backup" data-i18n-title="importTitle" title="Import data from a file"><svg class="ico-tray" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="M12 15V4"/><path d="m8 8 4-4 4 4"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span class="sr-only" data-i18n="import">Import</span></button>
+      <input type="file" id="importFileInput" accept="application/json" class="hidden">
+      <button id="exportBtn" class="btn btn-backup" data-i18n-title="exportTitle" title="Export all data to a file"><svg class="ico-tray" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="M12 4v11"/><path d="m8 11 4 4 4-4"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span class="sr-only" data-i18n="export">Export</span></button>
       <button id="screenshotBtn" class="btn btn-screenshot" data-i18n-title="screenshotBtnTitle" title="Copiar screenshot da tela" aria-label="Screenshot">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="M12 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M7 6V4a1 1 0 0 1 1-1h2m4 0h2a1 1 0 0 1 1 1v2"/></svg>
       </button>
@@ -77,6 +76,7 @@
           <span class="filter-badge hidden" id="filterBadge">0</span>
         </button>
         <div id="filterPanel" class="filter-panel hidden" data-html2canvas-ignore></div>
+      </div>
       </div>
     </div>
   </header>
@@ -5815,7 +5815,7 @@ const GUIDE_I18N = {
   });
   </script>
   <script>
-    /* Topbar: relógio do servidor (UTC+2, sem horário de verão) e atalhos que reaproveitam o menu lateral */
+    /* Topbar: relógio do servidor (UTC+2, sem horário de verão) */
     (function () {
       var el = document.getElementById("serverClockValue");
       function tick() {
@@ -5823,14 +5823,6 @@ const GUIDE_I18N = {
         el.textContent = String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0");
       }
       tick(); setInterval(tick, 15000);
-      document.getElementById("topNav").addEventListener("click", function (e) {
-        var a = e.target.closest("[data-proxy]"); if (!a) return;
-        e.preventDefault();
-        var menu = document.getElementById("menuBtn"), target = document.getElementById(a.dataset.proxy);
-        var ov = document.getElementById("sideMenuOverlay");
-        if (ov && ov.classList.contains("hidden") && menu) menu.click();
-        if (target) setTimeout(function () { target.click(); }, 30);
-      });
     })();
   </script>
 </body>

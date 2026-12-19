@@ -1,0 +1,14 @@
+# Mantém LF em todos os arquivos de texto (evita o aviso LF -> CRLF no Windows)
+* text=auto eol=lf
+
+# Arquivos binários: nunca converter
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary

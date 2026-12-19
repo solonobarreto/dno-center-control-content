@@ -1,0 +1,10 @@
+Projeto com o tema "Unova HUD" (estilo Jarvis, cores do mascote Unova) aplicado.
+
+Já incluído em img/: logo e favicons do Unova (unova-logo-128.png, unova-favicon-64.png, unova-icon-192.png).
+Faltam apenas seus assets originais, que não estavam nos uploads: copie para img/
+  img/classes/*.png  (ícones de classe; o tema os tinge de azul/ciano por CSS, os arquivos não são alterados)
+  img/dungeon/*, img/webhooks/*, img/carimbo-dn.png  (e o que mais o seu projeto já tinha em img/)
+Depois:  npm install  &&  npm run deploy
+
+Voltar ao visual anterior: remova a linha <link ... theme-unova.css> do index.html.
+Ícones com as cores originais (opção B): adicione class="icons-original" na tag <html>.

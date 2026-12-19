@@ -961,12 +961,14 @@ const ALL_CONTENTS = [
   "Red Dragon Hardcore",
   "Desert Dragon Hardcore",
   "Ice Dragon Normal",
+  "Nightmare 1",
   "Duel Dragon",
   "Daidalos Easy",
   "Daidalos Normal",
   "Granom Easy",
   "Granom Normal",
   "Hero Battlefield",
+  "Battlefield Hardcore",
   "Circus: Boss Rush",
   "Circus: Monastery",
   "Dragon Fellowship",
@@ -2792,6 +2794,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let shotBusy = false;
   let shotFontCSS = null;   // CSS das fontes (Cinzel etc.) embutido no print; calculado uma vez e reaproveitado
   const HTI_SRC = "https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js";
+  // Cores da captura vêm do tema ativo (variáveis CSS --shot-bg e --icon-rgb), assim o print sai igual à tela
+  const shotBg = () => (getComputedStyle(document.documentElement).getPropertyValue("--shot-bg") || "").trim() || "#09090d";
   // Fora da captura: o que não aparece no print (scripts, modais/painéis fechados com a classe .hidden, iframes e
   // o que é marcado com data-html2canvas-ignore). Menos nós = captura bem mais leve e menos tempo com a tela presa.
   const SHOT_SKIP_TAGS = new Set(["SCRIPT", "NOSCRIPT", "TEMPLATE", "IFRAME"]);
@@ -2887,7 +2891,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ".class-cell-wrapper,.btn-gear-mini,.btn-add-content-mini,.btn-remove-row,.gear-bubble,.class-nickname{will-change:auto!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}" +
       // Neon roxo do ícone de volta no print (mesmos valores do style.css). O "fantasma" borrado vinha de will-change +
       // backface-visibility junto com a sombra; como essas duas já são neutralizadas acima, a sombra pode voltar.
-      ".class-cell-wrapper{box-shadow:0 0 0 1px rgba(184,129,252,.18),0 0 8px 1px rgba(184,129,252,.45),0 0 16px 2px rgba(184,129,252,.22),inset 0 0 8px rgba(184,129,252,.18)!important;border:1px solid rgba(184,129,252,.55)!important;transform:none!important;filter:none!important}" +
+      ".class-cell-wrapper{box-shadow:0 0 0 1px rgba(var(--icon-rgb,184,129,252),.18),0 0 8px 1px rgba(var(--icon-rgb,184,129,252),.45),0 0 16px 2px rgba(var(--icon-rgb,184,129,252),.22),inset 0 0 8px rgba(var(--icon-rgb,184,129,252),.18)!important;border:1px solid rgba(var(--icon-rgb,184,129,252),.55)!important;transform:none!important;filter:none!important}" +
       ".class-cell-wrapper img{display:block!important;opacity:1!important;visibility:visible!important}" +
       // Botão "+": a cruz é desenhada com ::before/::after, e na clonagem do html-to-image ela saía duplicada
       // (um "+" escuro deslocado por cima do outro). Durante a captura a cruz vira dois degradês no próprio fundo.
@@ -2939,7 +2943,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
           await new Promise((r) => setTimeout(r, 0));   // devolve o controle ao navegador (a tela respira entre tentativas)
           const b = await htmlToImage.toBlob(document.body, {
-            pixelRatio: sc, backgroundColor: "#09090d", cacheBust: false, filter: shotFilter,
+            pixelRatio: sc, backgroundColor: shotBg(), cacheBust: false, filter: shotFilter,
             fontEmbedCSS: fontCSS || undefined
           });
           if (b && b.size > 2000) return b;
@@ -2967,6 +2971,7 @@ document.addEventListener("DOMContentLoaded", () => {
       e.stopPropagation();
       if (shotBusy) return;
       shotBusy = true;
+      document.documentElement.classList.add("is-shooting");   // o tema usa isso para simplificar efeitos que não clonam bem
       screenshotBtn.classList.remove("is-clicked");
       void screenshotBtn.offsetWidth;                 // reinicia a animação da linha
       screenshotBtn.classList.add("is-clicked", "is-busy");
@@ -3013,7 +3018,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Opções comuns. allowTaint fica desligado; vídeos (iframe) e elementos marcados com
         // data-html2canvas-ignore não entram na captura.
         const baseOptions = {
-          backgroundColor: "#09090d",
+          backgroundColor: shotBg(),
           useCORS: true,
           allowTaint: false,
           logging: false,
@@ -3045,7 +3050,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ".content-face-back{transform:none!important}" +
             // html2canvas não sabe desenhar box-shadow com blur: a sombra neon do ícone de classe vira um bloco roxo
             // sólido e deslocado (o "borrão roxo"). Na cópia o ícone fica com borda neon simples, sem sombra.
-            ".class-cell-wrapper{box-shadow:none!important;border:1px solid rgba(184,129,252,.8)!important;will-change:auto!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}" +
+            ".class-cell-wrapper{box-shadow:none!important;border:1px solid rgba(var(--icon-rgb,184,129,252),.8)!important;will-change:auto!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}" +
             ".btn-gear-mini,.btn-add-content-mini,.btn-remove-row,.gear-bubble,.class-nickname{will-change:auto!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}" +
             "*,*::before,*::after{animation:none!important;transition:none!important}" +
             (eventsView ? ".content-face-front{visibility:hidden!important}" : ".content-face-back{visibility:hidden!important}");
@@ -3204,6 +3209,7 @@ document.addEventListener("DOMContentLoaded", () => {
         console.error("Screenshot error:", err);
       } finally {
         shotBusy = false;
+        document.documentElement.classList.remove("is-shooting");
         screenshotBtn.classList.remove("is-busy");
         setTimeout(() => screenshotBtn.classList.remove("is-clicked"), 600);
       }
@@ -4386,6 +4392,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function scrollerOf(t) { return t === PAGE ? document.scrollingElement || root : t; }
 
+  // A barra da página começa logo abaixo do cabeçalho fixo (fica só na área do corpo)
+  function pageTopOffset() {
+    const h = document.querySelector(".header");
+    return h ? Math.max(0, Math.round(h.getBoundingClientRect().bottom)) : 0;
+  }
+
   function metrics(t) {
     const el = scrollerOf(t);
     if (t === PAGE) {
@@ -4484,8 +4496,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let x, y, w, h, trackLen;
     if (axis === "v") {
-      trackLen = m.ch - EDGE * 2 - (other ? BAR + EDGE : 0);
-      x = m.left + m.cw - BAR - EDGE; y = m.top + EDGE; w = BAR; h = trackLen;
+      const off = t === PAGE ? pageTopOffset() : 0;
+      trackLen = m.ch - off - EDGE * 2 - (other ? BAR + EDGE : 0);
+      x = m.left + m.cw - BAR - EDGE; y = m.top + off + EDGE; w = BAR; h = trackLen;
     } else {
       trackLen = m.cw - EDGE * 2 - (other ? BAR + EDGE : 0);
       x = m.left + EDGE; y = m.top + m.ch - BAR - EDGE; w = trackLen; h = BAR;
@@ -5899,7 +5912,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const PARTY_SIZES = [2, 4, 6, 8];
   // Conteúdos por tipo de party. Party-4 = todo o resto. As chaves são os títulos gravados nos backups
   // (por isso "Typhoom Kim Hardcore" mantém a grafia do backup).
-  const AP_HIDDEN_CONTENTS = ["Missão diária", "Circus: Boss Rush", "Hero Battlefield", "Circus: Monastery"];
+  const AP_HIDDEN_CONTENTS = ["Missão diária", "Circus: Boss Rush", "Hero Battlefield", "Battlefield Hardcore", "Circus: Monastery"];
   const AP_CONTENTS_BY_SIZE = {
     2: ["Duel Dragon", "Dragon Fellowship"],
     6: ["Typhoom Kim Hardcore", "Professor K Hardcore"],

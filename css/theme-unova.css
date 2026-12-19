@@ -1,0 +1,296 @@
+/* =========================================================
+   Tema "Unova HUD" — interface estilo Jarvis (Iron Man)
+   Paleta do mascote Unova: azul-marinho profundo, azul elétrico,
+   ciano de brilho e dourado da coroa. Camada sobre theme-origins.css.
+   ========================================================= */
+:root {
+  --u-bg0: #02050f;  --u-bg1: #050c26;  --u-panel: rgba(6, 14, 44, .78);
+  --u-blue: #2f6bff; --u-blue-deep: #0a1f8f; --u-cyan: #70e0f0; --u-gold: #f2b632; --u-gold-deep: #d4901f;
+  --u-line: rgba(70, 130, 255, .38); --u-line-soft: rgba(70, 130, 255, .16);
+  --u-text: #e6f1ff; --u-muted: #8fa8d6; --u-faint: #5a6fa0;
+  --u-mint: #35f0b0; --u-red: #ff5d73;
+
+  --bg-void: var(--u-bg0); --bg-panel: rgba(6,14,44,.85); --bg-panel-alt: #071030; --bg-inset: #040a22; --bg-selected: rgba(47,107,255,.16);
+  --border-ember: var(--u-line); --border-ember-soft: var(--u-line-soft);
+  --accent-flame: var(--u-gold); --accent-gold: var(--u-gold); --accent-ember: var(--u-gold-deep);
+  --accent-flame-soft: rgba(242,182,50,.3); --accent-gold-soft: rgba(242,182,50,.3);
+  --text-primary: var(--u-text); --text-muted: var(--u-muted); --text-faint: var(--u-faint);
+  --success: var(--u-mint); --danger: var(--u-red);
+  --font-display: 'Orbitron', 'Exo 2', sans-serif; --font-ui: 'Rajdhani', 'Exo 2', 'Segoe UI', sans-serif;
+
+  /* cantoneiras de HUD (8 camadas: 4 cantos x 2 braços) */
+  --brackets:
+    linear-gradient(var(--u-cyan),var(--u-cyan)) top left/16px 2px no-repeat,
+    linear-gradient(var(--u-cyan),var(--u-cyan)) top left/2px 16px no-repeat,
+    linear-gradient(var(--u-cyan),var(--u-cyan)) top right/16px 2px no-repeat,
+    linear-gradient(var(--u-cyan),var(--u-cyan)) top right/2px 16px no-repeat,
+    linear-gradient(var(--u-cyan),var(--u-cyan)) bottom left/16px 2px no-repeat,
+    linear-gradient(var(--u-cyan),var(--u-cyan)) bottom left/2px 16px no-repeat,
+    linear-gradient(var(--u-cyan),var(--u-cyan)) bottom right/16px 2px no-repeat,
+    linear-gradient(var(--u-cyan),var(--u-cyan)) bottom right/2px 16px no-repeat;
+}
+
+/* ---------- Fundo: grade holográfica + brilho azul + linhas de varredura ---------- */
+body {
+  font-family: var(--font-ui); font-weight: 500; font-size: 14px; color: var(--u-text);
+  background:
+    radial-gradient(1100px 560px at 88% -8%, rgba(47,107,255,.30), transparent 62%),
+    radial-gradient(900px 520px at -6% 108%, rgba(112,224,240,.10), transparent 60%),
+    linear-gradient(180deg, #02050f 0%, #050c26 100%) fixed;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(112,224,240,.035) 0 1px, transparent 1px 3px),
+    linear-gradient(rgba(70,130,255,.07) 1px, transparent 1px) 0 0/56px 56px,
+    linear-gradient(90deg, rgba(70,130,255,.07) 1px, transparent 1px) 0 0/56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 40%, transparent 100%);
+          mask-image: radial-gradient(ellipse at 50% 30%, #000 40%, transparent 100%);
+}
+::selection { background: rgba(47,107,255,.5); color: #fff; }
+* { scrollbar-color: #2a4fb8 transparent; }
+::-webkit-scrollbar-thumb { background: #2a4fb8; } ::-webkit-scrollbar-thumb:hover { background: var(--u-cyan); }
+.cs-thumb { background: linear-gradient(180deg, var(--u-cyan), var(--u-blue)) !important; box-shadow: 0 0 10px rgba(47,107,255,.8) !important; }
+
+/* ---------- Cabeçalho (barra de comando) ---------- */
+.header {
+  background: linear-gradient(180deg, rgba(10,26,84,.94), rgba(3,9,34,.94));
+  border-bottom: 1px solid var(--u-line);
+  box-shadow: 0 10px 34px rgba(20,60,200,.28), inset 0 -1px 0 rgba(112,224,240,.12);
+  backdrop-filter: blur(6px);
+}
+.header::after {                      /* feixe de varredura percorrendo a base */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0, var(--u-cyan) 18%, var(--u-gold) 50%, var(--u-cyan) 82%, transparent 100%) 0 0/34% 100% no-repeat;
+  filter: drop-shadow(0 0 4px var(--u-cyan)); animation: hudSweep 6s linear infinite;
+}
+@keyframes hudSweep { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+
+/* Logo = avatar do Unova dentro de um "reator" com anéis girando */
+.brand-logo {
+  position: relative; width: 52px; height: 52px; border-radius: 50%; box-shadow: none;
+  background: url(../img/unova-avatar.png) center/cover no-repeat, #0a1f8f;
+  outline: 2px solid #07123f; outline-offset: 0;
+  filter: drop-shadow(0 0 8px rgba(47,107,255,.85));
+}
+.brand-logo::before, .brand-logo::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.brand-logo::before { inset: -5px; border: 1px dashed rgba(112,224,240,.75); animation: hudSpin 18s linear infinite; }
+.brand-logo::after  { inset: -8px; border: 2px solid transparent; border-top-color: var(--u-gold); border-right-color: rgba(242,182,50,.35); animation: hudSpin 5s linear infinite reverse; }
+@keyframes hudSpin { to { transform: rotate(360deg); } }
+.brand { column-gap: 18px; }
+
+.brand h1 {
+  font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 17px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--u-text); text-shadow: 0 0 14px rgba(47,107,255,.95), 0 0 2px rgba(112,224,240,.6);
+}
+.brand h2 {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 12.5px; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--u-cyan); text-shadow: 0 0 10px rgba(112,224,240,.55); margin-top: 1px !important;
+}
+
+/* ---------- Contadores / telemetria ---------- */
+.server-clock, .reset-timer, .stat-counter, .online-counter, .header-tools > * { border-left-color: var(--u-line) !important; }
+.server-clock-label, .reset-timer-label, .stat-counter-label, .online-count-label {
+  font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--u-muted);
+}
+.server-clock-value, .reset-timer-value, .stat-counter-value, .online-count-value {
+  font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .04em; color: var(--u-text);
+}
+.server-clock-value { color: var(--u-cyan); text-shadow: 0 0 10px rgba(112,224,240,.6); }
+.reset-timer-value { color: var(--u-gold); text-shadow: 0 0 10px rgba(242,182,50,.5); }
+.online-count-value { color: var(--u-mint); text-shadow: 0 0 10px rgba(53,240,176,.5); }
+.online-dot { background: var(--u-mint); }
+@keyframes livePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(53,240,176,.65); }
+  70%  { box-shadow: 0 0 0 6px rgba(53,240,176,0); }
+  100% { box-shadow: 0 0 0 0 rgba(53,240,176,0); }
+}
+@keyframes livePulseIdle {
+  0%   { box-shadow: 0 0 0 0 rgba(143,168,214,.5); }
+  70%  { box-shadow: 0 0 0 6px rgba(143,168,214,0); }
+  100% { box-shadow: 0 0 0 0 rgba(143,168,214,0); }
+}
+.header-actions .btn-autosave[aria-pressed="true"] .autosave-status-dot { background: var(--u-mint); }
+
+/* Botões do canto direito */
+.header-actions .btn-backup, .header-actions .btn-screenshot, .header-actions .btn-filter, .header-actions .btn-autosave { color: #8fb4ff; }
+.header-actions .btn-backup:hover, .header-actions .btn-screenshot:hover, .header-actions .btn-filter:hover, .header-actions .btn-autosave:hover {
+  color: var(--u-gold); text-shadow: 0 0 10px rgba(242,182,50,.7); background: linear-gradient(180deg, transparent, rgba(47,107,255,.14));
+}
+.header-actions .btn-autosave { color: var(--u-text); }
+.header-actions .autosave-label { font-family: 'Rajdhani', sans-serif; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; }
+.header-actions .btn-autosave[aria-pressed="true"] { color: var(--u-mint); text-shadow: 0 0 10px rgba(53,240,176,.55); }
+
+/* ---------- Botão "+" (ação principal, dourado, cantos chanfrados) ---------- */
+.btn-add {
+  background: linear-gradient(135deg, var(--u-gold), var(--u-gold-deep)); border: none; color: #04081c; height: 36px; min-width: 44px; border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  filter: drop-shadow(0 0 8px rgba(242,182,50,.55)); font-weight: 700;
+}
+.btn-add:hover { background: linear-gradient(135deg, #ffd35e, var(--u-gold)); }
+
+/* ---------- Painéis de vidro com cantoneiras ---------- */
+.table-container, .manual-modal, .guide-modal, .modal, .region-panel, .filter-panel, .dropdown-menu, .nick-popover {
+  background: var(--u-panel); border: 1px solid var(--u-line); border-radius: 2px; position: relative;
+  box-shadow: inset 0 0 44px rgba(20,60,200,.14), 0 0 26px rgba(20,60,200,.2);
+  backdrop-filter: blur(5px);
+}
+.dropdown-menu, .filter-panel, .nick-popover, .region-panel { position: absolute; }
+.region-panel { position: fixed; }
+.table-container::before, .manual-modal::before, .guide-modal::before, .modal::before {
+  content: ""; position: absolute; inset: -1px; pointer-events: none; background: var(--brackets); z-index: 3;
+  filter: drop-shadow(0 0 4px rgba(112,224,240,.9));
+}
+.modal-overlay { background: rgba(1,4,16,.78); backdrop-filter: blur(3px); }
+
+/* ---------- Tabelas ---------- */
+th {
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--u-cyan); background: linear-gradient(180deg, rgba(30,70,200,.28), rgba(10,28,100,.18)); border-bottom: 1px solid var(--u-line);
+  text-shadow: 0 0 8px rgba(112,224,240,.45);
+}
+td, th { border-bottom-color: var(--u-line-soft); }
+td.cell-class { border-right-color: var(--u-line-soft); }
+tbody tr:hover td { background: rgba(47,107,255,.08); }
+.class-nickname-name, .class-nickname { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 15px; color: var(--u-text); letter-spacing: .03em; }
+.class-nickname-class { font-family: 'Rajdhani', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .12em; color: var(--u-cyan); opacity: .85; }
+.class-cell-wrapper img, .class-cell-wrapper img:hover {
+  box-shadow: 0 0 0 1px rgba(112,224,240,.5), 0 0 12px rgba(47,107,255,.65) !important; background: radial-gradient(circle, rgba(47,107,255,.35), rgba(3,9,34,.9)) !important;
+}
+
+/* ---------- Chips de conteúdo ---------- */
+.content-chip, .event-chip {
+  background: linear-gradient(180deg, rgba(47,107,255,.14), rgba(5,12,40,.9)); border-radius: 2px; font-family: 'Rajdhani', sans-serif; font-weight: 600;
+  border-color: rgba(255,93,115,.7); box-shadow: inset 0 0 10px rgba(255,93,115,.08);
+}
+.content-chip.done, .event-chip.done { border-color: rgba(53,240,176,.75); background: linear-gradient(180deg, rgba(53,240,176,.14), rgba(5,12,40,.9)); color: var(--u-mint); box-shadow: inset 0 0 12px rgba(53,240,176,.12), 0 0 8px rgba(53,240,176,.18); }
+
+/* ---------- Mini-botões ---------- */
+.btn-add-content-mini, .btn-gear-mini, .col-mode-btn {
+  background: rgba(47,107,255,.12); border: 1px solid var(--u-line); color: var(--u-cyan); border-radius: 2px;
+}
+.btn-add-content-mini:hover, .btn-gear-mini:hover, .col-mode-btn:hover { border-color: var(--u-gold); color: var(--u-gold); box-shadow: 0 0 10px rgba(242,182,50,.35); background: rgba(242,182,50,.08); }
+
+/* ---------- Entradas ---------- */
+input[type="text"], input[type="search"], input:not([type]), select, textarea, .nick-popover input {
+  background: rgba(2,6,24,.9); border: 1px solid var(--u-line); border-radius: 2px; color: var(--u-text); font-family: 'Rajdhani', sans-serif; font-weight: 600;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--u-cyan); box-shadow: 0 0 0 1px var(--u-cyan), 0 0 14px rgba(112,224,240,.35); }
+.class-icon-btn { background: rgba(2,6,24,.9); border: 1px solid var(--u-line); border-radius: 2px; }
+.class-icon-btn:hover { border-color: var(--u-gold); box-shadow: 0 0 12px rgba(242,182,50,.45); }
+.btn, .btn-backup { font-family: 'Rajdhani', sans-serif; font-weight: 700; letter-spacing: .06em; }
+
+/* ---------- Menu lateral ---------- */
+.side-menu-overlay { background: rgba(1,4,16,.72); backdrop-filter: blur(2px); }
+.side-menu {
+  background: linear-gradient(180deg, rgba(8,20,68,.97), rgba(2,6,24,.98)); border-right: 1px solid var(--u-cyan);
+  box-shadow: 0 0 46px rgba(47,107,255,.55), inset -1px 0 0 rgba(112,224,240,.25);
+}
+.side-menu-header { border-bottom-color: var(--u-line); }
+.side-menu-title, .manual-modal-header h3, .guide-modal h3, .guide-modal-header h3, .region-panel-header {
+  font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: var(--u-text); text-shadow: 0 0 12px rgba(47,107,255,.9);
+}
+.side-menu-item { border-bottom-color: var(--u-line-soft); position: relative; }
+.side-menu-item:hover { background: linear-gradient(90deg, rgba(47,107,255,.22), transparent); }
+.side-menu-item:hover::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--u-gold); box-shadow: 0 0 10px var(--u-gold); }
+.menu-card-icon { color: var(--u-cyan); }
+.menu-card-title { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--u-text); }
+.menu-card-desc { font-family: 'Rajdhani', sans-serif; font-weight: 500; font-size: 13px; color: var(--u-muted); }
+.side-menu-item.menu-card:hover .menu-card-title { color: var(--u-gold); text-shadow: 0 0 10px rgba(242,182,50,.55); }
+.manual-modal-header, .guide-modal-header { border-bottom-color: var(--u-line); }
+
+/* ---------- Botões de fechar ---------- */
+.btn-close-side, .btn-close-guide, .btn-close-manual, .region-panel-close, .btn-remove-row, .chip-remove, .comp-slot-remove, .ap-file-clear, .fd-gear-clear, .fd-clear-x { color: var(--u-faint); }
+.btn-close-side:hover, .btn-close-guide:hover, .btn-close-manual:hover, .region-panel-close:hover, .btn-remove-row:hover, .chip-remove:hover { color: var(--u-red); text-shadow: 0 0 8px rgba(255,93,115,.7); }
+
+@media (prefers-reduced-motion: reduce) { .header::after, .brand-logo::before, .brand-logo::after { animation: none !important; } }
+
+/* =========================================================
+   Unova HUD — revisão 2
+   ========================================================= */
+:root { --shot-bg: #050c26; --icon-rgb: 112, 224, 240; }
+
+/* ---------- Cabeçalho em UMA linha, mais limpo ---------- */
+.header { min-height: 66px; padding-top: 6px; padding-bottom: 6px; margin-bottom: 14px; gap: 12px; }
+.brand-logo { width: 44px; height: 44px; background: url(../img/unova-logo-128.png) center/cover no-repeat, #0a1f8f; }
+.brand { column-gap: 16px; }
+.brand h1 { font-size: 15px; letter-spacing: .1em; }
+.brand h2 { font-size: 11px; letter-spacing: .22em; opacity: .9; }
+
+.header-actions { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 0; margin-left: auto; }
+.header-stats { display: flex !important; align-items: center; justify-content: flex-start; }
+.header-tools { display: flex !important; grid-row: auto !important; grid-column: auto !important; align-items: center; justify-content: flex-end; margin-left: 4px; }
+.header-tools > *, .header-tools > .filter-wrapper { flex: none !important; }
+.header-stats > :first-child, .header-tools > :first-child { border-left: 1px solid var(--u-line-soft) !important; padding-left: 14px; }
+.header-stats > :first-child { border-left: none !important; }
+
+.server-clock, .reset-timer, .stat-counter, .online-counter { padding: 0 13px; border-left-color: var(--u-line-soft) !important; }
+.server-clock-label, .reset-timer-label, .stat-counter-label, .online-count-label { font-size: 9.5px; letter-spacing: .12em; opacity: .85; }
+.server-clock-value, .reset-timer-value, .stat-counter-value, .online-count-value { font-size: 12.5px; }
+
+.header-actions .btn-backup, .header-actions .btn-screenshot, .header-actions .btn-filter { padding: 0 10px; border-left-color: var(--u-line-soft) !important; }
+.header-actions .btn-autosave { padding: 0 12px; border-left-color: var(--u-line-soft) !important; }
+.header-actions .autosave-label { font-size: 12px; letter-spacing: .1em; }
+.header-actions .btn-backup svg, .header-actions .btn-screenshot svg, .header-actions .btn-filter svg { width: 16px; height: 16px; }
+
+@media (max-width: 1500px) {
+  .brand h2 { letter-spacing: .12em; font-size: 10px; }
+  .server-clock, .reset-timer, .stat-counter, .online-counter { padding: 0 9px; }
+  .header-actions .btn-backup, .header-actions .btn-screenshot, .header-actions .btn-filter, .header-actions .btn-autosave { padding: 0 8px; }
+}
+@media (max-width: 1280px) { .brand h2 { display: none; } }
+@media (max-width: 760px) {
+  .header { flex-wrap: wrap; }
+  .header-actions { width: 100%; overflow-x: auto; }
+  .header-stats, .header-tools { flex: none; }
+}
+
+/* ---------- Ícones de classe (PNG): tingidos no azul/ciano do HUD, dentro de um anel luminoso ---------- */
+img[src*="classes/"] {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, rgba(47,107,255,.55), rgba(3,9,34,.96) 72%);
+  box-shadow: 0 0 0 1px rgba(112,224,240,.55), 0 0 12px rgba(47,107,255,.7), inset 0 0 8px rgba(112,224,240,.35);
+  filter: grayscale(1) brightness(1.25) contrast(1.15) sepia(1) hue-rotate(158deg) saturate(2.8) drop-shadow(0 0 3px rgba(112,224,240,.9));
+  transition: filter .2s, box-shadow .2s;
+}
+img[src*="classes/"]:hover { filter: none; box-shadow: 0 0 0 1px var(--u-gold), 0 0 14px rgba(242,182,50,.7); }
+html.icons-original img[src*="classes/"] { filter: saturate(1.15) brightness(1.1) drop-shadow(0 0 3px rgba(112,224,240,.8)); }
+.class-cell-wrapper { background: transparent !important; border: none !important; box-shadow: none !important; }
+.class-cell-wrapper img, .class-cell-wrapper img:hover { box-shadow: 0 0 0 1px rgba(112,224,240,.55), 0 0 12px rgba(47,107,255,.7), inset 0 0 8px rgba(112,224,240,.35) !important; }
+.class-cell-wrapper img:hover { box-shadow: 0 0 0 1px var(--u-gold), 0 0 14px rgba(242,182,50,.7) !important; }
+
+/* Imagens de dungeon na Rotação Diária: moldura de HUD */
+.rotation-boss-thumb { border-radius: 2px; box-shadow: 0 0 0 1px var(--u-line), 0 0 10px rgba(47,107,255,.45); filter: saturate(.9) contrast(1.05); }
+
+/* ---------- Botão de captura (clicado) ---------- */
+.btn-screenshot.is-clicked, .btn-screenshot.is-busy { color: var(--u-cyan) !important; }
+.screenshot-flash { background: radial-gradient(circle, rgba(112,224,240,.35), rgba(47,107,255,.2)) !important; }
+
+/* ---------- Durante a captura de tela: efeitos que não clonam bem viram versões simples ---------- */
+html.is-shooting body {
+  background:
+    linear-gradient(rgba(70,130,255,.07) 1px, transparent 1px) 0 0/56px 56px,
+    linear-gradient(90deg, rgba(70,130,255,.07) 1px, transparent 1px) 0 0/56px 56px,
+    radial-gradient(1100px 560px at 88% -8%, rgba(47,107,255,.30), transparent 62%),
+    linear-gradient(180deg, #02050f 0%, #050c26 100%) !important;
+  background-attachment: scroll !important;
+}
+html.is-shooting body::before, html.is-shooting .header::after { display: none !important; }
+html.is-shooting *, html.is-shooting *::before, html.is-shooting *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.is-shooting .btn-add, html.is-shooting .brand-logo { filter: none !important; }
+html.is-shooting .brand-logo::before, html.is-shooting .brand-logo::after { animation: none !important; }
+html.is-shooting .header { position: relative !important; background: linear-gradient(180deg, #0a1a54, #030922) !important; }
+html.is-shooting .class-cell-wrapper { box-shadow: none !important; border: none !important; background: transparent !important; }
+html.is-shooting .table-container, html.is-shooting .manual-modal, html.is-shooting .guide-modal { background: rgba(6,14,44,.92) !important; }
+
+/* O filtro dos ícones precisa vencer a regra "plana" de theme-origins.css (.class-cell-wrapper img { filter: none !important }) */
+:root { --icon-filter: grayscale(1) brightness(1.25) contrast(1.15) sepia(1) hue-rotate(158deg) saturate(2.8) drop-shadow(0 0 3px rgba(112,224,240,.9)); }
+.class-cell-wrapper img, img[src*="classes/"] { filter: var(--icon-filter) !important; }
+.class-cell-wrapper img:hover, img[src*="classes/"]:hover { filter: none !important; }
+html.icons-original .class-cell-wrapper img, html.icons-original img[src*="classes/"] { filter: saturate(1.15) brightness(1.1) drop-shadow(0 0 3px rgba(112,224,240,.8)) !important; }
+
+/* Mini "+" do ícone de classe: no print mantém o visual da tela (azul com cruz ciano), não um quadrado dourado */
+html.is-shooting .btn-add-content-mini {
+  background-color: rgba(47,107,255,.22) !important; color: var(--u-cyan) !important;
+  border: 1px solid rgba(112,224,240,.55) !important; border-radius: 2px !important;
+}

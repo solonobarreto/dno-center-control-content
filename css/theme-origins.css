@@ -97,12 +97,6 @@ a:hover { text-decoration-color: var(--accent-gold); }
 .brand h2::after, .brand h2::before { display: none; }
 .brand .author { display: none; }
 
-.top-nav { order: 4; display: flex; align-items: center; gap: 20px; }
-.top-nav-link {
-  font-weight: 500; font-size: 13px; color: var(--text-primary); text-decoration: none;
-  padding: 4px 0; border-bottom: 1px solid transparent; white-space: nowrap;
-}
-.top-nav-link:hover { color: var(--accent-gold); border-bottom-color: var(--accent-gold); }
 
 .header-actions { padding-top: 0; gap: 10px; margin-left: auto; }
 
@@ -185,11 +179,10 @@ td.cell-class { background: transparent; border-right: 1px solid #232522; }
 .class-nickname-class { color: var(--text-muted); font-weight: 500; }
 .event-patch-link { color: var(--accent-gold); }
 
-.btn-add-content-mini, .btn-gear-mini, .btn-remove-row {
+.btn-add-content-mini, .btn-gear-mini {
   border-radius: var(--radius); background: #181716; border: 1px solid #3a3836; color: var(--text-muted); box-shadow: none;
 }
 .btn-add-content-mini:hover, .btn-gear-mini:hover { border-color: var(--accent-gold); color: var(--accent-gold); background: var(--bg-selected); }
-.btn-remove-row:hover { border-color: var(--danger); color: var(--danger); }
 .col-mode-btn { border-radius: var(--radius); background: #181716; border: 1px solid #3a3836; color: var(--text-muted); }
 
 /* ---------- Menu lateral ---------- */
@@ -229,22 +222,11 @@ td.cell-class { background: transparent; border-right: 1px solid #232522; }
 .region-panel { background: #181716; border-left: 1px solid #2a2928; }
 .region-panel-header { border-bottom: 1px solid #2a2928; font-family: var(--font-display); font-weight: 700; }
 
-/* ---------- Rodapé (igual ao do site) ---------- */
-body::after {
-  content: "Dragon Nest é uma marca da Eyedentity Games. O Dragon Nest Origins é um projeto de fãs e não é afiliado à Eyedentity Games nem a qualquer publicadora de Dragon Nest.";
-  display: block; max-width: 560px; margin: 36px 0 0; padding-top: 16px;
-  border-top: 1px solid #232522; color: var(--text-faint); font-size: 11.5px; line-height: 1.5;
-}
 
 /* Largura: o que não cabe vai para o menu lateral (que continua tendo tudo) */
-.top-nav-link { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 1899px) { .brand h2 { display: none; } }
-@media (max-width: 1749px) { .stat-counter { display: none; } }
-@media (max-width: 1499px) { .top-nav { display: none; } }
 @media (max-width: 1099px) { .server-clock { display: none; } }
 
 body { display: flex; flex-direction: column; min-height: 100vh; }
-body::after { margin-top: auto; align-self: flex-start; }
 .tables-wrapper { align-self: stretch; }
 
 /* Ícones de classe: planos, sem brilho dourado (igual à lista de personagens do site) */
@@ -279,3 +261,215 @@ body::after { margin-top: auto; align-self: flex-start; }
   .server-clock { display: none; }
   .tables-wrapper { overflow-x: auto; }
 }
+
+/* ---------- Botão de menu: só em telas de toque (no desktop o menu abre pela borda esquerda) ---------- */
+@media (hover: hover) and (pointer: fine) { .btn-hamburger { display: none !important; } }
+
+/* ---------- Botão "X": sem borda e sem preenchimento, igual ao do menu lateral, em todo o app ---------- */
+.btn-close-side, .btn-close-guide, .btn-close-manual, .region-panel-close, .btn-remove-row,
+.chip-remove, .comp-slot-remove, .ap-file-clear, .fd-gear-clear, .fd-clear-x {
+  background: none !important; border: none !important; box-shadow: none !important; border-radius: 0 !important;
+  color: var(--text-faint); transition: color .2s;
+}
+.btn-close-side:hover, .btn-close-guide:hover, .btn-close-manual:hover, .region-panel-close:hover,
+.btn-remove-row:hover, .chip-remove:hover, .comp-slot-remove:hover, .ap-file-clear:hover,
+.fd-gear-clear:hover, .fd-clear-x:hover {
+  background: none !important; color: var(--accent-gold); transform: none;
+}
+
+/* ---------- Canto direito: mesmo visual dos contadores ("Total de acessos"), mantendo a estrutura original ---------- */
+.header-actions { gap: 0; flex-wrap: nowrap; min-width: 0; }
+.header-actions > * { flex: none; }
+
+/* Botões (Exportar, Importar, Auto, captura, filtro): continuam em linha (ícone + texto),
+   só perdem caixa/preenchimento e ganham a divisória à esquerda, como os contadores */
+.header-actions .btn-backup, .header-actions .btn-autosave,
+.header-actions .btn-screenshot, .header-actions .btn-filter {
+  height: auto; min-height: 30px; width: auto; padding: 0 12px; margin: 0;
+  background: none; border: none; border-left: 1px solid #2a2928; border-radius: 0; box-shadow: none;
+  color: var(--text-primary); font-size: 13px; font-weight: 700;
+}
+.header-actions .btn-backup:hover, .header-actions .btn-autosave:hover,
+.header-actions .btn-screenshot:hover, .header-actions .btn-filter:hover { background: none; color: var(--accent-gold); }
+.header-actions .btn-autosave[aria-pressed="true"] { background: none; color: var(--success); border-color: #2a2928; }
+.header-actions .btn-screenshot, .header-actions .btn-filter { display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); }
+
+/* Pessoas online: valor em cima (com o ponto verde) e rótulo embaixo, igual aos contadores */
+.online-counter {
+  display: grid; grid-template-columns: auto auto; justify-content: end; align-items: center; column-gap: 5px;
+  height: auto; padding: 0 12px; background: none; border: none; border-left: 1px solid #2a2928; border-radius: 0; box-shadow: none; line-height: 1.15;
+}
+.online-counter:hover { background: none; }
+.online-counter:hover .online-count-value { color: var(--accent-gold); }
+.online-dot { grid-row: 1; grid-column: 1; }
+.online-count-value { grid-row: 1; grid-column: 2; font-size: 13px; font-weight: 700; }
+.online-count-label { grid-row: 2; grid-column: 1 / span 2; text-align: right; font-size: 10.5px; font-weight: 500; color: var(--text-muted); }
+
+
+/* =========================================================
+   Revisão 4 (inclui marca, contadores e bolinha da revisão 3)
+   ========================================================= */
+
+/* ---- Marca: logo + título + subtítulo "Central de Controle de Conteúdo" ---- */
+.brand { display: grid !important; grid-template-columns: auto auto; column-gap: 12px; align-items: center; order: 1; }
+.brand-subtitle-row { display: flex !important; align-items: center; gap: 8px; grid-column: 2; grid-row: 2; }
+.brand-logo { grid-column: 1; grid-row: 1 / span 2; order: 0; width: 38px; height: 38px; }
+.brand h1 { grid-column: 2; grid-row: 1; order: 0; margin: 0 !important; line-height: 1.1; font-size: 18px; }
+.brand h2 {
+  display: block !important; order: 0; margin: 0 !important; padding: 0 !important; border: none !important;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-gold); line-height: 1.2;
+}
+.btn-hamburger { order: 0; }
+.header-left { flex: none; }
+
+/* ---- Cabeçalho mais alto (continua fixo no topo) ---- */
+.header { height: auto; min-height: 84px; padding-top: 8px; padding-bottom: 8px; margin-bottom: 16px; align-items: center; }
+
+/* ---- Canto direito em duas linhas: informações em cima, botões embaixo ---- */
+.header-actions { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 6px; margin-left: auto; min-width: 0; }
+.header-stats, .header-tools { display: flex; align-items: center; justify-content: flex-end; gap: 0; flex-wrap: nowrap; }
+.header-stats > *, .header-tools > * { flex: none; }
+.header-stats > :first-child, .header-tools > :first-child { border-left: none !important; }
+
+/* Contadores: nome em cima, número embaixo */
+.server-clock, .reset-timer, .stat-counter, .online-counter { border-left: 1px solid #2a2928; padding: 0 16px; }
+.stat-counter { flex-direction: column-reverse; }
+.server-clock, .reset-timer { align-items: center; text-align: center; }
+
+/* Online: nome em cima; embaixo, bolinha + número */
+.online-counter { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 5px; row-gap: 0; line-height: 1.15; }
+.online-count-label { grid-row: 1 !important; grid-column: 1 / span 2 !important; text-align: center; font-size: 10.5px; font-weight: 500; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.online-dot { grid-row: 2 !important; grid-column: 1 !important; }
+.online-count-value { grid-row: 2 !important; grid-column: 2 !important; }
+
+/* Bolinha "ao vivo": pulso em anel, sem piscar */
+.online-dot { width: 8px; height: 8px; opacity: 1; background: var(--success); box-shadow: 0 0 0 0 rgba(140,191,74,.55); animation: livePulse 1.8s ease-out infinite !important; }
+@keyframes livePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(140,191,74,.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(140,191,74,0); }
+  100% { box-shadow: 0 0 0 0 rgba(140,191,74,0); }
+}
+@media (prefers-reduced-motion: reduce) { .online-dot { animation: none !important; } }
+
+/* Auto-save: só o ícone de salvar (verde quando ligado) */
+.header-actions .btn-autosave { color: var(--text-muted); }
+.header-actions .btn-autosave:hover { color: var(--accent-gold); }
+.header-actions .btn-autosave[aria-pressed="true"] { color: var(--success); }
+.header-actions .btn-autosave svg { width: 16px; height: 16px; }
+
+/* ---- Telas menores ---- */
+@media (max-width: 1100px) { .server-clock, .reset-timer, .stat-counter, .online-counter { padding: 0 10px; } }
+@media (max-width: 760px) {
+  .header { flex-wrap: wrap; min-height: 0; }
+  .header-actions { width: 100%; align-items: stretch; }
+  .header-stats, .header-tools { overflow-x: auto; justify-content: flex-start; }
+}
+
+
+/* =========================================================
+   Revisão 5
+   ========================================================= */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Bloco do canto direito: linha de cima alinhada à esquerda do seu espaço; linha de baixo alinhada à direita */
+.header-actions { align-items: stretch; }
+.header-stats { justify-content: flex-start; }
+.header-tools { justify-content: flex-end; }
+.server-clock, .reset-timer, .stat-counter { align-items: flex-start; text-align: left; }
+.online-counter { justify-content: start; }
+.online-count-label { text-align: left; }
+.header-stats > :first-child { padding-left: 0; }
+
+/* Exportar / Importar: só ícone (bandeja com seta) */
+.header-actions .btn-backup { padding: 0 13px; color: var(--text-muted); }
+.header-actions .btn-backup:hover { color: var(--accent-gold); }
+.header-actions .btn-backup .ico-tray { display: block; }
+
+/* Auto-save: ícone + nome "Auto" + ponto de status, como antes */
+.header-actions .btn-autosave { flex-direction: row; gap: 6px; color: var(--text-primary); }
+.header-actions .btn-autosave svg { width: 14px; height: 14px; }
+.header-actions .autosave-label { display: inline !important; font-size: 13px; font-weight: 700; color: inherit; }
+.header-actions .autosave-status-dot { display: inline-block !important; }
+.header-actions .btn-autosave:hover { color: var(--accent-gold); }
+.header-actions .btn-autosave[aria-pressed="true"] { color: var(--success); }
+
+
+/* =========================================================
+   Revisão 8
+   ========================================================= */
+
+/* ---- Canto direito em grade: a linha dos botões começa no mesmo ponto da linha de "Acessos totais" ---- */
+@media (min-width: 761px) {
+  .header-actions { display: grid; grid-template-columns: repeat(5, auto); align-items: center; row-gap: 6px; justify-items: stretch; }
+  .header-stats { display: contents; }
+  .header-tools { grid-row: 2; grid-column: 4 / 6; display: flex; justify-content: stretch; align-items: center; }
+  .header-tools > * { flex: 1 1 auto; }
+  .header-tools > .filter-wrapper { flex: 1 1 auto; display: flex; }
+  .header-tools > :first-child { border-left: 1px solid #2a2928 !important; }
+  .header-actions .btn-backup, .header-actions .btn-screenshot, .header-actions .btn-filter { padding: 0 10px; justify-content: center; }
+  .header-actions .btn-autosave { padding: 0 12px; justify-content: center; }
+  .header-tools .filter-wrapper .btn-filter { flex: 1 1 auto; width: 100%; }
+}
+
+/* ---- Subtítulo da marca: legenda sob "Dragon Nest Origins", em tom quente e sem caixa-alta ---- */
+.brand h1 { font-size: 18px; letter-spacing: .1px; }
+.brand h2 {
+  font-family: 'Exo 2', 'Segoe UI', sans-serif;
+  font-size: 12px; font-weight: 500; font-style: normal;
+  letter-spacing: .03em; text-transform: none;
+  color: #b3ab8f;                      /* cinza-areia quente: combina com o creme do título e com o dourado dos destaques */
+  line-height: 1.25; margin-top: 1px !important;
+}
+.brand h2::before { content: none; }
+
+.brand { row-gap: 0 !important; }
+.brand h2 { margin-top: -2px !important; }
+
+
+/* =========================================================
+   Revisão 9 — nos contadores: nome (em cima) à esquerda, valor (embaixo) à direita
+   ========================================================= */
+.server-clock, .reset-timer, .stat-counter { align-items: stretch !important; text-align: left; }
+.server-clock-label, .reset-timer-label, .stat-counter-label { text-align: left; }
+.server-clock-value, .reset-timer-value, .stat-counter-value { text-align: right; }
+
+/* Online: nome à esquerda; embaixo, bolinha + número encostados à direita */
+.online-counter { grid-template-columns: 1fr auto auto !important; justify-content: stretch !important; }
+.online-count-label { grid-column: 1 / -1 !important; text-align: left !important; }
+.online-dot { grid-row: 2 !important; grid-column: 2 !important; }
+.online-count-value { grid-row: 2 !important; grid-column: 3 !important; text-align: right; }
+
+
+/* =========================================================
+   Revisão 10 — bolinhas "ao vivo": mesmo tamanho (menor), ambas pulsando
+   ========================================================= */
+:root { --live-dot: 6px; }
+
+@keyframes livePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(140,191,74,.6); }
+  70%  { box-shadow: 0 0 0 6px rgba(140,191,74,0); }
+  100% { box-shadow: 0 0 0 0 rgba(140,191,74,0); }
+}
+@keyframes livePulseIdle {
+  0%   { box-shadow: 0 0 0 0 rgba(159,155,140,.45); }
+  70%  { box-shadow: 0 0 0 6px rgba(159,155,140,0); }
+  100% { box-shadow: 0 0 0 0 rgba(159,155,140,0); }
+}
+
+/* Online */
+.online-dot { width: var(--live-dot) !important; height: var(--live-dot) !important; }
+
+/* Auto-save: a bolinha vem ANTES do ícone (como no "online") */
+.header-actions .autosave-status-dot {
+  order: -1; flex: none; display: inline-block !important;
+  width: var(--live-dot) !important; height: var(--live-dot) !important; border-radius: 50%;
+  background: var(--text-faint); box-shadow: none;
+  animation: livePulseIdle 1.8s ease-out infinite !important;   /* desligado: pulso cinza discreto */
+}
+.header-actions .btn-autosave[aria-pressed="true"] .autosave-status-dot {
+  background: var(--success);
+  animation: livePulse 1.8s ease-out infinite !important;       /* ligado: pulso verde, igual ao online */
+}
+@media (prefers-reduced-motion: reduce) { .header-actions .autosave-status-dot { animation: none !important; } }
+
+:root { --shot-bg: #10110f; --icon-rgb: 229,176,69; }

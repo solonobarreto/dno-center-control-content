@@ -88,7 +88,7 @@
         id: "content", icon: "list", label: "Conteúdos",
         lead: "Os conteúdos aparecem como <strong>chips</strong> na coluna da direita. Cada chip é um conteúdo diário ou semanal do personagem.",
         sections: [
-          S("Adicionar conteúdo", `<p>Clique no ${I.mini} sobre o ícone da classe, e depois no conteúdo desejado. Um conteúdo já adicionado não duplica. A lista inclui: Missão diária, Black Dragon Memorial, Red Dragon (Memorial, Normal e Hardcore), Desert Dragon Hardcore, Ice Dragon Normal, Duel Dragon, Daidalos e Granom (Easy e Normal), Hero Battlefield, Circus (Boss Rush e Monastery), Dragon Fellowship, Strongholds (Cerberus, Manticore, Apocalypse, Archbishop, Gigant), Third Core, Typhoom Kim Hardcore e Professor K Hardcore.</p>`, I.mini),
+          S("Adicionar conteúdo", `<p>Clique no ${I.mini} sobre o ícone da classe, e depois no conteúdo desejado. Um conteúdo já adicionado não duplica. A lista inclui: Missão diária, Black Dragon Memorial, Red Dragon (Memorial, Normal e Hardcore), Desert Dragon Hardcore, Ice Dragon Normal, Nightmare 1, Duel Dragon, Daidalos e Granom (Easy e Normal), Hero Battlefield, Battlefield Hardcore, Circus (Boss Rush e Monastery), Dragon Fellowship, Strongholds (Cerberus, Manticore, Apocalypse, Archbishop, Gigant), Third Core, Typhoom Kim Hardcore e Professor K Hardcore.</p>`, I.mini),
           S("Marcar como concluído", `<p>Clique no ícone ou no texto do chip para alternar entre <strong>pendente</strong> (✗, borda vermelha) e <strong>concluído</strong> (✓, borda verde).</p>`, I.status),
           S("Remover conteúdo", `<p>Clique no ${I.chiprm} à direita do chip.</p>`, I.chiprm),
           S("Seção “Extra” do menu de conteúdo", list([
@@ -259,7 +259,7 @@
         id: "content", icon: "list", label: "Content",
         lead: "Content shows up as <strong>chips</strong> in the right-hand column. Each chip is a daily or weekly content for that character.",
         sections: [
-          S("Add content", `<p>Click the ${I.mini} over the class icon, then the content you want. Content already added is not duplicated. The list covers Daily Quest, Black Dragon Memorial, Red Dragon (Memorial, Normal, Hardcore), Desert Dragon Hardcore, Ice Dragon Normal, Duel Dragon, Daidalos and Granom (Easy and Normal), Hero Battlefield, Circus (Boss Rush and Monastery), Dragon Fellowship, Strongholds, Third Core, Typhoom Kim Hardcore and Professor K Hardcore.</p>`, I.mini),
+          S("Add content", `<p>Click the ${I.mini} over the class icon, then the content you want. Content already added is not duplicated. The list covers Daily Quest, Black Dragon Memorial, Red Dragon (Memorial, Normal, Hardcore), Desert Dragon Hardcore, Ice Dragon Normal, Nightmare 1, Duel Dragon, Daidalos and Granom (Easy and Normal), Hero Battlefield, Battlefield Hardcore, Circus (Boss Rush and Monastery), Dragon Fellowship, Strongholds, Third Core, Typhoom Kim Hardcore and Professor K Hardcore.</p>`, I.mini),
           S("Mark as completed", `<p>Click the chip's icon or text to toggle between <strong>pending</strong> (✗, red border) and <strong>completed</strong> (✓, green border).</p>`, I.status),
           S("Remove content", `<p>Click the ${I.chiprm} at the right of the chip.</p>`, I.chiprm),
           S("The “Extra” section", list([
