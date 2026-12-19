@@ -3037,14 +3037,18 @@ span.rotation-boss-thumb {
 
 
 /* =========================================================
-   Cursor personalizado: mãos do Unova (img/cursor-unova.svg e img/cursor-unova-point.svg).
+   Cursor personalizado: ponteiro temático HUD (img/cursor-hud*.svg).
    Campos de texto continuam com o cursor de texto (I) e arrastar linhas com a mão de arrastar.
    ========================================================= */
-/* Cursor normal (seta) e cursor de clique (mãozinha). Os dois usam o mesmo arquivo; para ter
-   uma imagem diferente na mãozinha, salve outro .cur em extra/ e troque só a linha --cursor-pointer. */
+/* Cursores temáticos HUD (img/cursor-hud*.svg): ponteiro em seta angular azul/ciano (normal), dourado com
+   colchetes de mira (sobre o que é clicável), brilho claro (pressionado) e cursor de texto ciano.
+   São cursores NATIVOS do navegador: valem em cliques, seleção, arrasto e campos de texto, sem depender de JS.
+   Os números depois da imagem são o ponto exato do clique (ponta da seta). */
 :root {
-  --cursor-default: url("../img/cursor-unova.svg") 4 5, auto;          /* mão Unova relaxada (ponta do dedo = 4,5) */
-  --cursor-pointer: url("../img/cursor-unova-point.svg") 15 3, pointer;   /* mão Unova apontando em elementos clicáveis */
+  --cursor-default: url("../img/cursor-hud.svg") 4 3, auto;
+  --cursor-pointer: url("../img/cursor-hud-point.svg") 4 3, pointer;
+  --cursor-press:   url("../img/cursor-hud-press.svg") 4 3, pointer;
+  --cursor-text:    url("../img/cursor-hud-text.svg") 16 16, text;
 }
 
 html,
@@ -3374,40 +3378,46 @@ html.cs-on .event-chips-container.cs-managed {
 }
 
 /* =========================================================
-   Cursor virtual em JS: esconde o cursor real do SO em todo o
-   documento quando o cursor customizado JS está ativo.
-   O cursor JS (#jsCursor) flutua no #csLayer e nunca some,
-   mesmo durante diálogos nativos de arquivo (Save/Open).
-   Campos de texto e contenteditable mantêm cursor: text.
+   Cursor HUD em TODA a aplicação (classe "hud-cursor" no <html>, ligada pelo js/app.js).
+   Antes o cursor era uma imagem desenhada por JS e o cursor real ficava "none": ao clicar, selecionar ou arrastar,
+   o JS parava de acompanhar o mouse e o ponteiro comum do sistema aparecia. Agora o próprio navegador desenha o cursor
+   temático, e o "!important" impede que qualquer regra solta (cursor: pointer / grab / default) mostre o ponteiro comum.
    ========================================================= */
-html.js-cursor-on,
-html.js-cursor-on * {
-  cursor: none !important;
+html.hud-cursor,
+html.hud-cursor * {
+  cursor: var(--cursor-default) !important;
 }
 
-html.js-cursor-on input[type="text"],
-html.js-cursor-on input[type="search"],
-html.js-cursor-on input[type="email"],
-html.js-cursor-on input[type="password"],
-html.js-cursor-on input[type="number"],
-html.js-cursor-on textarea,
-html.js-cursor-on [contenteditable="true"],
-html.js-cursor-on .class-nickname[contenteditable] {
-  cursor: text !important;
+html.hud-cursor :is(a, button, select, summary, label, [role="button"], input[type="checkbox"], input[type="radio"], input[type="file"],
+  .class-icon-btn, .content-chip, .event-chip, .btn-add-content-mini, .btn-gear-mini, .btn-remove-row, .btn-switch-class, .col-mode-btn,
+  .side-menu-item, .lang-item, .gear-flyout-item, .content-item-mini, .gear-enhance-btn, .chip-remove, .th-flip, [class*="btn-"], [class*="-btn"]),
+html.hud-cursor :is(a, button, select, summary, label, [role="button"], .class-icon-btn, .content-chip, .event-chip, .side-menu-item, .lang-item,
+  .gear-flyout-item, .content-item-mini, .gear-enhance-btn, [class*="btn-"], [class*="-btn"]) * {
+  cursor: var(--cursor-pointer) !important;
 }
 
-#jsCursor {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 32px;
-  height: 32px;
-  pointer-events: none;
-  user-select: none;
-  transform: translate(-2px, -2px); /* hot-spot do cursor.cur (canto superior esquerdo) */
-  z-index: 2147483647;
-  display: none;
-  image-rendering: pixelated;
+html.hud-cursor :is(a, button, summary, label, [role="button"], .class-icon-btn, .content-chip, .event-chip, .side-menu-item, .lang-item,
+  .gear-flyout-item, .content-item-mini, .gear-enhance-btn, [class*="btn-"], [class*="-btn"]):active,
+html.hud-cursor :is(a, button, summary, label, [role="button"], .class-icon-btn, .content-chip, .event-chip, .side-menu-item, .lang-item,
+  .gear-flyout-item, .content-item-mini, .gear-enhance-btn, [class*="btn-"], [class*="-btn"]):active * {
+  cursor: var(--cursor-press) !important;
+}
+
+html.hud-cursor :is(button, input, select, textarea):disabled,
+html.hud-cursor :is(button, input, select, textarea):disabled * {
+  cursor: var(--cursor-default) !important;
+}
+
+html.hud-cursor input[type="text"],
+html.hud-cursor input[type="search"],
+html.hud-cursor input[type="email"],
+html.hud-cursor input[type="password"],
+html.hud-cursor input[type="number"],
+html.hud-cursor input:not([type]),
+html.hud-cursor textarea,
+html.hud-cursor [contenteditable="true"],
+html.hud-cursor .class-nickname[contenteditable] {
+  cursor: var(--cursor-text) !important;
 }
 
 #csLayer {

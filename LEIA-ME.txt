@@ -17,5 +17,20 @@ Voltar ao visual anterior: remova a linha <link ... theme-unova.css> do index.ht
    luminosa e abre na vertical até o tamanho original (@keyframes hudExpand / hudTableOpen). O anel que "pulsava" foi removido.
 3) Colocar classe na tabela: a mão do Unova leva o ícone até a linha; ao chegar, colchetes de HUD travam no ícone, um feixe varre
    a linha, a linha é revelada célula por célula, o ícone é "montado" como holograma e saem faíscas e anéis (js/hud-fx.js).
-4) Cursor: mãos do Unova (img/cursor-unova.svg relaxada, img/cursor-unova-point.svg apontando sobre elementos clicáveis,
-   que também acende em dourado). O cursor antigo (extra/cursor.cur) não é mais usado.
+4) Cursor: (ver Revisão 8)
+
+---- Revisão 8 ----
+1) Cursor temático (sem mão): img/cursor-hud.svg (seta angular azul/ciano), cursor-hud-point.svg (dourado com colchetes, sobre o que é
+   clicável), cursor-hud-press.svg (brilho ao pressionar) e cursor-hud-text.svg (campos de texto). Ponto do clique = ponta da seta (4,3);
+   para mudar, edite as 4 variáveis --cursor-* no início do bloco "Cursor personalizado" de css/style.css.
+2) Ponteiro comum ao clicar/selecionar: o cursor antigo era uma imagem desenhada por JS e o cursor real ficava "none"; ao clicar, selecionar
+   ou arrastar o JS parava de seguir o mouse e o ponteiro do sistema aparecia. Agora são cursores nativos do navegador, aplicados com !important
+   em toda a página (classe hud-cursor no <html>), então nenhuma regra solta (cursor: pointer/grab) mostra o ponteiro comum.
+   Exceções que o navegador não permite estilizar: a lista aberta de um <select>, diálogos de arquivo do sistema e a scrollbar do próprio SO.
+3) Módulos (Guide > Enhancement Jade etc.): abertura em "janela de casa" (@keyframes hudExpand): a folha chega do lado esquerdo de perfil,
+   para no lugar e gira na dobradiça até abrir de frente. As tabelas usam a mesma ideia (@keyframes hudTableOpen).
+4) Classe adicionada: uma janela com ícone + nick vem da esquerda da tela até a linha, abre sobre ela e a linha é revelada
+   (js/hud-fx.js, função summon; duração em FLIGHT).
+5) Dark Avenger: o ícone escuro é reprocessado no canvas (só a arte é clareada) e recebe o mesmo fundo/anel/filtro dos outros.
+   Ajuste fino em js/hud-fx.js: DARK_FLOOR e DARK_RANGE. Se abrir o site por file://, o navegador bloqueia o canvas e vale o filtro de reserva
+   (#hud-lift); em hospedagem normal (Cloudflare) o ajuste principal funciona.

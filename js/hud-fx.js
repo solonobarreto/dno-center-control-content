@@ -5,30 +5,64 @@
   "use strict";
 
   /* ---------- Ícones de classe muito escuros (ex.: Dark Avenger) ----------
-     O filtro azul do tema usa contraste/brilho que escurecem ainda mais; num ícone que já é quase preto o
-     resultado vira uma mancha preta. Aqui medimos a luminosidade média de cada ícone e marcamos os escuros
-     com data-dark="1"; o CSS aplica nesses um filtro que levanta as sombras (#hud-lift) antes do tom azul. */
+     O filtro azul do tema (contraste/brilho/sépia) transforma um ícone quase preto numa mancha escura, e o filtro
+     anterior (#hud-lift) clareava o disco inteiro e deixava o ícone com "preenchimento azul".
+     Agora o ícone escuro é reprocessado UMA vez num canvas: só a arte é re-escalonada (as sombras sobem, os detalhes
+     ficam claros) e o resultado volta como a própria imagem do ícone. Depois disso ele recebe exatamente o mesmo
+     fundo, anel e filtro dos demais ícones — fica igual aos outros, só que legível.
+     Ajuste fino: DARK_FLOOR (piso de brilho da arte, 0–1) e DARK_RANGE (quanto os detalhes clareiam). */
   (function darkIcons() {
-    var seen = {};
+    var DARK_FLOOR = 0.25, DARK_RANGE = 0.72, DARK_MEAN = 0.26;
+    var done = {};                                   // url original -> Promise<dataURL | null>
+
+    function lum(r, g, b) { return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; }
+
+    function lift(img) {                             // devolve dataURL com a arte re-escalonada, ou null se o ícone não é escuro
+      var w = img.naturalWidth, h = img.naturalHeight;
+      var c = document.createElement("canvas"); c.width = w; c.height = h;
+      var x = c.getContext("2d", { willReadFrequently: true });
+      x.drawImage(img, 0, 0, w, h);
+      var id = x.getImageData(0, 0, w, h), d = id.data, hist = new Uint32Array(256), n = 0, sum = 0, i, l;
+      for (i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 40) continue;                 // ignora o transparente
+        l = lum(d[i], d[i + 1], d[i + 2]); sum += l; n++; hist[Math.min(255, (l * 255) | 0)]++;
+      }
+      if (n < 20 || sum / n >= DARK_MEAN) return null;
+      var lo = 0, hi = 255, acc = 0;
+      for (i = 0; i < 256; i++) { acc += hist[i]; if (acc >= n * 0.02) { lo = i; break; } }
+      acc = 0;
+      for (i = 255; i >= 0; i--) { acc += hist[i]; if (acc >= n * 0.02) { hi = i; break; } }
+      lo /= 255; hi /= 255; if (hi - lo < 0.06) hi = lo + 0.06;
+      for (i = 0; i < d.length; i += 4) {
+        if (d[i + 3] === 0) continue;
+        l = lum(d[i], d[i + 1], d[i + 2]);
+        var t = Math.max(0, Math.min(1, (l - lo) / (hi - lo)));
+        var shift = (DARK_FLOOR + Math.pow(t, 0.8) * DARK_RANGE - l) * 255;   // soma a diferença: mantém o tom, muda só o brilho
+        d[i]     = Math.max(0, Math.min(255, d[i] + shift));
+        d[i + 1] = Math.max(0, Math.min(255, d[i + 1] + shift));
+        d[i + 2] = Math.max(0, Math.min(255, d[i + 2] + shift));
+      }
+      x.putImageData(id, 0, 0);
+      return c.toDataURL("image/png");
+    }
+
     function check(img) {
       try {
-        if (!img || img.tagName !== "IMG" || !/classes\//.test(img.getAttribute("src") || "")) return;
-        if (!img.complete || !img.naturalWidth) return;
+        if (!img || img.tagName !== "IMG" || img.hasAttribute("data-cls-icon")) return;
+        var src = img.getAttribute("src") || "";
+        if (!/classes\//.test(src) || !img.complete || !img.naturalWidth) return;
         var key = img.currentSrc || img.src;
-        if (key in seen) { if (seen[key]) img.setAttribute("data-dark", "1"); return; }
-        var c = document.createElement("canvas"); c.width = c.height = 32;
-        var x = c.getContext("2d", { willReadFrequently: true });
-        x.drawImage(img, 0, 0, 32, 32);
-        var d = x.getImageData(0, 0, 32, 32).data, sum = 0, n = 0;
-        for (var i = 0; i < d.length; i += 4) {
-          if (d[i + 3] < 40) continue;                                   // ignora o transparente
-          sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255; n++;
-        }
-        var dark = n > 20 && (sum / n) < 0.26;
-        seen[key] = dark;
-        if (dark) img.setAttribute("data-dark", "1");
-      } catch (_) { /* file:// bloqueia o canvas: nesse caso vale só a regra fixa do Dark Avenger no CSS */ }
+        if (!(key in done)) { try { done[key] = lift(img); } catch (_) { done[key] = null; } }   // file:// bloqueia o canvas
+        var url = done[key];
+        if (!url) return;
+        img.setAttribute("data-orig-src", src);      // o selector CSS passa a usar data-cls-icon (o src agora é um data URL)
+        img.setAttribute("data-cls-icon", "1");
+        img.setAttribute("data-lifted", "1");
+        img.src = url;
+      } catch (_) { /* sem canvas: vale só a regra de reserva do Dark Avenger no CSS */ }
     }
+
+    // ícones que NÃO precisam de ajuste também ganham data-cls-icon para os selectors do tema continuarem valendo
     document.addEventListener("load", function (e) { check(e.target); }, true);   // "load" não borbulha: captura
     function scan() { document.querySelectorAll('img[src*="classes/"]').forEach(check); }
     if (document.readyState !== "loading") scan(); else document.addEventListener("DOMContentLoaded", scan);
@@ -55,11 +89,10 @@
     setTimeout(function () { el.classList.remove(cls); }, ms);
   }
 
-  /* ---------- "Mão" do Unova que traz a classe até a tabela + "trava" holográfica no destino ----------
+  /* ---------- Classe nova: uma "janela" vem da esquerda da tela até a linha, abre e revela a linha + "trava" holográfica ----------
      Só dispara quando a linha nasce de uma ação do usuário (botão Add / Enter no popover de nick);
      importar backup, trocar classe etc. continuam só com o efeito de linha. */
-  var HAND_SRC = "img/cursor-unova-point.svg";
-  var FLIGHT = 700;        // ms de voo
+  var FLIGHT = 1150;       // ms: desliza da esquerda (fechada) + gira abrindo
   var addStamp = 0, addFrom = null, flying = false;
 
   function markAdd() {
@@ -85,17 +118,6 @@
     var a = node.animate(frames, opts);
     a.onfinish = function () { if (done) done(); node.remove(); };
     return a;
-  }
-
-  function ghost(src, withHand) {
-    var g = el("hud-summon");
-    var ic = el("hud-summon-icon", g);
-    if (src) { var im = document.createElement("img"); im.src = src; im.alt = ""; ic.appendChild(im); }
-    if (withHand) {
-      var h = document.createElement("img");
-      h.className = "hud-summon-hand"; h.src = HAND_SRC; h.alt = ""; g.appendChild(h);
-    }
-    return g;
   }
 
   /* Chegada: colchetes de HUD "travam" no ícone, um feixe varre a linha inteira, anéis de energia e faíscas */
@@ -145,52 +167,49 @@
   }
 
   function summon(tr) {
-    var wrap = tr.querySelector(".class-cell-wrapper");
-    var rect = wrap && wrap.getBoundingClientRect();
+    var r = tr.getBoundingClientRect();
+    var box = tr.closest && tr.closest(".table-container");
     var vw = window.innerWidth, vh = window.innerHeight;
-    if (flying || !rect || rect.width === 0 || rect.bottom < 0 || rect.top > vh || rect.right < 0 || rect.left > vw) {
+    // fora da tela, em tabela que ainda está abrindo (medida distorcida) ou com outra janela em voo: só o efeito de linha
+    if (flying || !r.width || r.width < 120 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw ||
+        (box && box.getAnimations && box.getAnimations().some(function (an) { return an.playState === "running" || an.playState === "pending"; }))) {
       fx(tr, "hud-row-in", 1000);
       setTimeout(function () { lockOn(tr); }, 120);
       return;
     }
     flying = true;
-    var img = wrap.querySelector("img");
-    var src = img ? img.currentSrc || img.src : "";
-    var tx = rect.left + rect.width / 2, ty = rect.top + rect.height / 2;
-    var btn = document.getElementById("addClassBtn");
-    var br = btn && btn.getBoundingClientRect();
-    var from = addFrom || (br ? { x: br.left + br.width / 2, y: br.top + br.height / 2 } : { x: tx - 120, y: ty - 120 });
-    var mx = (from.x + tx) / 2 + (from.y < ty ? 60 : -60), my = Math.min(from.y, ty) - 70;   // arco
+    var wrap = tr.querySelector(".class-cell-wrapper");
+    var img = wrap && wrap.querySelector("img");
+    var nick = tr.querySelector(".class-nickname");
+    var win = el("hud-win");
+    win.style.cssText = "width:" + Math.min(r.width, 360) + "px;height:" + r.height + "px;left:" + r.left + "px;top:" + r.top + "px";
+    var ic = el("hud-win-icon", win);
+    if (img) { var im = document.createElement("img"); im.src = img.getAttribute("data-orig-src") || img.getAttribute("src") || ""; im.alt = ""; ic.appendChild(im); }
+    var nk = el("hud-win-nick", win);
+    nk.textContent = nick ? nick.innerText.replace(/\s+/g, " ").trim() : "";
 
-    // a linha só "liga" quando a mão chega
-    tr.style.setProperty("--hud-delay", (FLIGHT - 80) + "ms");
-    fx(tr, "hud-row-in", 1400 + FLIGHT);
-    setTimeout(function () { tr.style.removeProperty("--hud-delay"); }, 1500 + FLIGHT);
+    // a linha real só "liga" quando a janela termina de abrir
+    var reveal = Math.round(FLIGHT * 0.72);
+    tr.style.setProperty("--hud-delay", reveal + "ms");
+    fx(tr, "hud-row-in", 1500 + reveal);
+    setTimeout(function () { tr.style.removeProperty("--hud-delay"); }, 1600 + reveal);
 
-    function tf(x, y, s) { return "translate(" + x + "px," + y + "px) scale(" + s + ")"; }
-    var frames = [
-      { transform: tf(from.x, from.y, .3), opacity: 0, offset: 0 },
-      { transform: tf(from.x, from.y - 8, 1), opacity: 1, offset: .18 },
-      { transform: tf(mx, my, 1.15), opacity: 1, offset: .55 },
-      { transform: tf(tx, ty, 1), opacity: 1, offset: .88 },
-      { transform: tf(tx, ty, .75), opacity: 0, offset: 1 }
-    ];
-    var made = [];
-    [[true, 0, 1], [false, 45, .45], [false, 90, .25]].forEach(function (c) {
-      var g = ghost(src, c[0]);
-      g.style.opacity = c[2];
-      var a = g.animate(frames, { duration: FLIGHT, delay: c[1], easing: "cubic-bezier(.4,0,.2,1)", fill: "both" });
-      made.push([g, a]);
-    });
-    var lockDone = false;
-    function arrive() { if (lockDone) return; lockDone = true; lockOn(tr); }
-    made[0][1].onfinish = arrive;
-    made[made.length - 1][1].onfinish = function () {
-      made.forEach(function (m) { m[0].remove(); });
-      flying = false;
-      arrive();
-    };
-    setTimeout(function () { flying = false; }, FLIGHT + 400);   // segurança: nunca trava o efeito seguinte
+    var off = r.left + Math.min(r.width, 360) + 60;            // começa totalmente fora, à esquerda
+    function tf(x, ry) { return "perspective(1500px) translateX(" + x + "px) rotateY(" + ry + "deg)"; }
+    var a = win.animate([
+      { transform: tf(-off, 88), opacity: 0, offset: 0,   easing: "cubic-bezier(.2,.75,.25,1)" },
+      { transform: tf(-off * .86, 88), opacity: 1, offset: .08, easing: "cubic-bezier(.2,.75,.25,1)" },
+      { transform: tf(0, 88), opacity: 1, offset: .42,    easing: "cubic-bezier(.35,0,.15,1)" },
+      { transform: tf(0, -5), opacity: 1, offset: .74,    easing: "ease-in-out" },
+      { transform: tf(0, 2),  opacity: 1, offset: .86,    easing: "ease-in-out" },
+      { transform: tf(0, 0),  opacity: 1, offset: .94 },
+      { transform: tf(0, 0),  opacity: 0, offset: 1 }
+    ], { duration: FLIGHT, fill: "both" });
+    var done = false;
+    function arrive() { if (done) return; done = true; flying = false; win.remove(); }
+    setTimeout(function () { lockOn(tr); }, Math.round(FLIGHT * 0.78));
+    a.onfinish = arrive;
+    setTimeout(arrive, FLIGHT + 500);                           // segurança: nunca trava o efeito seguinte
   }
 
   new MutationObserver(function (list) {

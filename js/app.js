@@ -4591,78 +4591,12 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // =========================================================
-// Cursor virtual em JS
-// Substitui o cursor do SO por um <img> que flutua sobre a
-// página, de forma que nunca desaparece — nem durante diálogos
-// nativos de arquivo (Save As / Open File), nem ao retornar
-// deles. O cursor real do browser fica invisível via
-// "cursor: none" (classe js-cursor-on no <html>).
-// Só ativa em dispositivos com mouse (hover: hover).
+// Cursor temático HUD
+// Liga a classe "hud-cursor" no <html>; as regras estão em css/style.css (cursores nativos img/cursor-hud*.svg).
+// (O antigo cursor desenhado por JS foi removido: parava de seguir o mouse ao clicar/selecionar/arrastar e deixava
+// o ponteiro comum do sistema aparecer.)
 // =========================================================
-document.addEventListener("DOMContentLoaded", () => {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
-  // Mãos do Unova: uma relaxada (padrão) e uma apontando (sobre elementos clicáveis).
-  // HOT = ponta do dedo indicador dentro de cada SVG (36x36), que é o ponto exato do clique.
-  const CUR = {
-    normal:  { src: "img/cursor-unova.svg",       x: 4,  y: 5 },
-    pointer: { src: "img/cursor-unova-point.svg", x: 15, y: 3 }
-  };
-  const POINTER_SEL = 'a, button, select, summary, label, [role="button"], input[type="checkbox"], input[type="radio"], input[type="file"], ' +
-    '.class-icon-btn, .content-chip, .event-chip, .btn-add-content-mini, .btn-gear-mini, .btn-remove-row, .btn-switch-class, .col-mode-btn, ' +
-    '.side-menu-item, .lang-item, .gear-flyout-item, .content-item-mini, .gear-enhance-btn, .chip-remove, .th-flip, [class*="btn-"]';
-  const html    = document.documentElement;
-
-  // Cria o elemento cursor dentro do #csLayer (z-index máximo, pointer-events: none)
-  const csLayer = document.getElementById("csLayer");
-  if (!csLayer) return;
-
-  Object.values(CUR).forEach((c) => { const pre = new Image(); pre.src = c.src; });   // pré-carrega: sem piscar ao trocar
-
-  let cur = CUR.normal;
-  const img = document.createElement("img");
-  img.id  = "jsCursor";
-  img.src = cur.src;
-  img.setAttribute("aria-hidden", "true");
-  img.setAttribute("data-html2canvas-ignore", "");
-  csLayer.appendChild(img);
-
-  // Só ativa após o cursor carregar com sucesso
-  img.addEventListener("load", () => {
-    html.classList.add("js-cursor-on");
-    img.style.display = "block";
-  }, { once: true });
-
-  // Se a imagem não carregar (caminho errado, etc.) não quebra nada:
-  // o cursor do SO continua visível normalmente.
-  img.addEventListener("error", () => {
-    html.classList.remove("js-cursor-on");
-  }, { once: true });
-
-  function setCursor(next) {
-    if (next === cur) return;
-    cur = next;
-    img.src = cur.src;
-    img.classList.toggle("is-pointer", cur === CUR.pointer);
-  }
-
-  // Segue o mouse em tempo real e troca entre a mão relaxada e a mão apontando
-  document.addEventListener("pointermove", (e) => {
-    const t = e.target;
-    const overText = t && t.closest && t.closest('input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], textarea, [contenteditable="true"]');
-    const clickable = !overText && t && t.closest && t.closest(POINTER_SEL) && !t.closest(":disabled");
-    setCursor(clickable ? CUR.pointer : CUR.normal);          // primeiro escolhe a mão, depois posiciona pela ponta do dedo dela
-    img.style.transform = `translate(${e.clientX - cur.x}px, ${e.clientY - cur.y}px)`;
-  }, { passive: true });
-
-  // Clique: a mão "aperta" (brilho ciano)
-  document.addEventListener("pointerdown", () => img.classList.add("is-pressed"), true);
-  document.addEventListener("pointerup", () => img.classList.remove("is-pressed"), true);
-
-  // Esconde ao sair da janela, mostra ao entrar
-  window.addEventListener("mouseleave", () => { img.style.display = "none"; });
-  window.addEventListener("mouseenter", () => { img.style.display = "block"; });
-});
+document.documentElement.classList.add("hud-cursor");
 
 
 // =========================================================

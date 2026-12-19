@@ -244,15 +244,15 @@ input:focus, select:focus, textarea:focus { border-color: var(--u-cyan); box-sha
 }
 
 /* ---------- Ícones de classe (PNG): tingidos no azul/ciano do HUD, dentro de um anel luminoso ---------- */
-img[src*="classes/"] {
+img:is([src*="classes/"], [data-cls-icon]) {
   border-radius: 50%;
   background: radial-gradient(circle at 50% 38%, rgba(47,107,255,.55), rgba(3,9,34,.96) 72%);
   box-shadow: 0 0 0 1px rgba(112,224,240,.55), 0 0 12px rgba(47,107,255,.7), inset 0 0 8px rgba(112,224,240,.35);
   filter: grayscale(1) brightness(1.25) contrast(1.15) sepia(1) hue-rotate(158deg) saturate(2.8) drop-shadow(0 0 3px rgba(112,224,240,.9));
   transition: filter .2s, box-shadow .2s;
 }
-img[src*="classes/"]:hover { filter: none; box-shadow: 0 0 0 1px var(--u-gold), 0 0 14px rgba(242,182,50,.7); }
-html.icons-original img[src*="classes/"] { filter: saturate(1.15) brightness(1.1) drop-shadow(0 0 3px rgba(112,224,240,.8)); }
+img:is([src*="classes/"], [data-cls-icon]):hover { filter: none; box-shadow: 0 0 0 1px var(--u-gold), 0 0 14px rgba(242,182,50,.7); }
+html.icons-original img:is([src*="classes/"], [data-cls-icon]) { filter: saturate(1.15) brightness(1.1) drop-shadow(0 0 3px rgba(112,224,240,.8)); }
 .class-cell-wrapper { background: transparent !important; border: none !important; box-shadow: none !important; }
 .class-cell-wrapper img, .class-cell-wrapper img:hover { box-shadow: 0 0 0 1px rgba(112,224,240,.55), 0 0 12px rgba(47,107,255,.7), inset 0 0 8px rgba(112,224,240,.35) !important; }
 .class-cell-wrapper img:hover { box-shadow: 0 0 0 1px var(--u-gold), 0 0 14px rgba(242,182,50,.7) !important; }
@@ -283,9 +283,9 @@ html.is-shooting .table-container, html.is-shooting .manual-modal, html.is-shoot
 
 /* O filtro dos ícones precisa vencer a regra "plana" de theme-origins.css (.class-cell-wrapper img { filter: none !important }) */
 :root { --icon-filter: grayscale(1) brightness(1.25) contrast(1.15) sepia(1) hue-rotate(158deg) saturate(2.8) drop-shadow(0 0 3px rgba(112,224,240,.9)); }
-.class-cell-wrapper img, img[src*="classes/"] { filter: var(--icon-filter) !important; }
-.class-cell-wrapper img:hover, img[src*="classes/"]:hover { filter: none !important; }
-html.icons-original .class-cell-wrapper img, html.icons-original img[src*="classes/"] { filter: saturate(1.15) brightness(1.1) drop-shadow(0 0 3px rgba(112,224,240,.8)) !important; }
+.class-cell-wrapper img, img:is([src*="classes/"], [data-cls-icon]) { filter: var(--icon-filter) !important; }
+.class-cell-wrapper img:hover, img:is([src*="classes/"], [data-cls-icon]):hover { filter: none !important; }
+html.icons-original .class-cell-wrapper img, html.icons-original img:is([src*="classes/"], [data-cls-icon]) { filter: saturate(1.15) brightness(1.1) drop-shadow(0 0 3px rgba(112,224,240,.8)) !important; }
 
 /* Mini "+" do ícone de classe: no print mantém o visual da tela (azul com cruz ciano), não um quadrado dourado */
 html.is-shooting .btn-add-content-mini {
@@ -315,13 +315,13 @@ html.cs-on .content-chips-container.cs-managed, html.cs-on .event-chips-containe
 
 /* ---------- Ícones de classe: menos brilho, detalhes visíveis ---------- */
 :root { --icon-filter: grayscale(1) contrast(1.45) brightness(.92) sepia(1) hue-rotate(160deg) saturate(1.7); }
-img[src*="classes/"] {
+img:is([src*="classes/"], [data-cls-icon]) {
   background: radial-gradient(circle at 50% 40%, rgba(20,50,140,.55), rgba(2,6,22,.98) 78%);
   box-shadow: 0 0 0 1px rgba(112,224,240,.45), 0 0 6px rgba(47,107,255,.45);
 }
 .class-cell-wrapper img, .class-cell-wrapper img:hover { box-shadow: 0 0 0 1px rgba(112,224,240,.45), 0 0 6px rgba(47,107,255,.45) !important; background: radial-gradient(circle at 50% 40%, rgba(20,50,140,.55), rgba(2,6,22,.98) 78%) !important; }
 .class-cell-wrapper img:hover { box-shadow: 0 0 0 1px var(--u-gold), 0 0 8px rgba(242,182,50,.55) !important; }
-html.icons-original .class-cell-wrapper img, html.icons-original img[src*="classes/"] { filter: saturate(1.1) contrast(1.1) !important; }
+html.icons-original .class-cell-wrapper img, html.icons-original img:is([src*="classes/"], [data-cls-icon]) { filter: saturate(1.1) contrast(1.1) !important; }
 
 /* ---------- Botão "+" principal: compacto ---------- */
 .btn-add { height: 24px !important; min-width: 30px !important; padding: 0 8px !important; font-size: 15px; line-height: 1;
@@ -371,7 +371,7 @@ html.is-shooting .btn-add-content-mini { background-color: transparent !importan
 @keyframes hudOverlayIn { from { opacity: 0; } to { opacity: 1; } }
 
 .modal-overlay:not(.hidden) { animation: hudOverlayIn .28s ease-out both; }
-.manual-modal, .guide-modal, .modal, .leveling-modal, .freedom-modal, .fd-pass-box { animation: hudExpand 1.05s linear both; transform-origin: 50% 50%; }
+.manual-modal, .guide-modal, .modal, .leveling-modal, .freedom-modal, .fd-pass-box { animation: hudExpand 1.15s linear both; transform-origin: 0% 50%; }
 .dropdown-menu, .filter-panel, .nick-popover, .region-panel { animation: hudDrop .26s cubic-bezier(.2,.8,.2,1) both; }
 .leveling-modal, .fd-pass-box { position: relative; }
 .manual-modal::after, .guide-modal::after, .modal::after, .leveling-modal::after, .freedom-modal::after, .fd-pass-box::after {            /* feixe de varredura descendo uma vez */
@@ -482,7 +482,7 @@ tr.hud-row-in .class-cell-wrapper img { animation: hudReactor .8s cubic-bezier(.
 .gear-enhance-btn:nth-child(4n+2) { animation-delay: .03s; } .gear-enhance-btn:nth-child(4n+3) { animation-delay: .06s; } .gear-enhance-btn:nth-child(4n) { animation-delay: .09s; }
 
 /* abertura da aplicação: as tabelas "ligam" uma vez */
-.table-container { animation: hudTableOpen .8s linear .1s both; }
+.table-container { animation: hudTableOpen .9s linear .1s both; transform-origin: 0% 50%; }
 
 /* captura de tela e quem prefere menos movimento: sem animações */
 html.is-shooting *, html.is-shooting *::before, html.is-shooting *::after { animation: none !important; }
@@ -515,21 +515,7 @@ html.is-shooting *, html.is-shooting *::before, html.is-shooting *::after { anim
 
 /* 3) Abertura dos módulos: janela "holográfica" — ponto de luz, linha horizontal, expansão vertical + anel de energia.
       Só transform/opacity (rodam na GPU). */
-@keyframes hudExpand {
-  /* 1) o painel nasce FECHADO (ponto de luz) fora, no lado esquerdo, e desliza até o centro
-     2) no centro estica em uma linha luminosa para os dois lados
-     3) a linha se abre na vertical até o tamanho original, com o conteúdo "ligando".
-     Usa clip-path (não deforma o conteúdo) + transform/opacity. O easing vale POR TRECHO.
-     O box-shadow inset gigante pinta o painel de ciano enquanto ele está fechado (a linha brilha) e vai apagando;
-     no 100% ele não é declarado, então volta sozinho ao box-shadow normal de cada janela. */
-  0%   { opacity: 0; transform: translateX(-46vw); clip-path: inset(50% 50% 50% 50%); box-shadow: inset 0 0 0 100vmax #d8fbff; animation-timing-function: cubic-bezier(.16,.8,.24,1); }
-  5%   { opacity: 1; }
-  30%  { opacity: 1; transform: translateX(0); clip-path: inset(calc(50% - 1px) calc(50% - 26px) calc(50% - 1px) calc(50% - 26px)); box-shadow: inset 0 0 0 100vmax #d8fbff; animation-timing-function: cubic-bezier(.5,0,.2,1); }
-  52%  { clip-path: inset(calc(50% - 1px) 0 calc(50% - 1px) 0); box-shadow: inset 0 0 0 100vmax rgba(140,232,250,.95); animation-timing-function: cubic-bezier(.3,.7,.2,1); }
-  84%  { clip-path: inset(0 0 0 0); box-shadow: inset 0 0 0 100vmax rgba(112,224,240,.16); animation-timing-function: linear; }
-  89%  { opacity: .82; } 93% { opacity: 1; } 96% { opacity: .93; }
-  100% { opacity: 1; transform: none; clip-path: inset(-240px); }
-}
+
 /* o anel que se expandia ao abrir (era a "pulsação") foi removido */
 
 /* 4) A "mão" que traz a classe até a tabela (criada por js/hud-fx.js) */
@@ -565,29 +551,16 @@ html.events-view .content-flip-inner { will-change: transform; }
    ========================================================= */
 
 /* ---------- 1) Ícones muito escuros (Dark Avenger etc.) ----------
-   O filtro azul (contraste 1.5 + brilho .82) deixava ícones já escuros totalmente pretos.
-   O filtro SVG #hud-lift (index.html) levanta as sombras (gamma .5 + pedestal) ANTES do tom azul, então o
-   detalhe volta a aparecer e o ícone fica na mesma família de cor dos outros. Vale para o Dark Avenger
-   (regra fixa) e para qualquer ícone que o js/hud-fx.js medir como escuro (data-dark="1"). */
-.class-cell-wrapper img[data-dark], img[src*="classes/"][data-dark],
-.class-cell-wrapper img[src*="classes/darkavenger"], img[src*="classes/darkavenger"] {
-  filter: url(#hud-lift) brightness(1.35) var(--icon-filter) !important;
+   O js/hud-fx.js reprocessa o ícone escuro (re-escalona só a arte) e o devolve como a imagem do próprio ícone
+   (data-lifted): ele recebe o mesmo fundo/anel/filtro dos outros, sem preenchimento azul.
+   Regra de RESERVA, só para quando o navegador não deixa ler o canvas (abrir por file://): o filtro SVG #hud-lift. */
+.class-cell-wrapper img[src*="classes/darkavenger"]:not([data-lifted]), img[src*="classes/darkavenger"]:not([data-lifted]) {
+  filter: url(#hud-lift) var(--icon-filter) !important;
 }
-.class-cell-wrapper img[data-dark]:hover, img[src*="classes/"][data-dark]:hover,
-.class-cell-wrapper img[src*="classes/darkavenger"]:hover, img[src*="classes/darkavenger"]:hover { filter: url(#hud-lift) !important; }
-html.icons-original .class-cell-wrapper img[data-dark], html.icons-original img[src*="classes/"][data-dark],
-html.icons-original .class-cell-wrapper img[src*="classes/darkavenger"], html.icons-original img[src*="classes/darkavenger"] { filter: url(#hud-lift) !important; }
-.hud-summon-icon img[data-dark], .hud-summon-icon img[src*="classes/darkavenger"] { filter: url(#hud-lift) brightness(1.35) var(--icon-filter) !important; }
+.class-cell-wrapper img[src*="classes/darkavenger"]:not([data-lifted]):hover, img[src*="classes/darkavenger"]:not([data-lifted]):hover { filter: url(#hud-lift) !important; }
 
 /* ---------- 2) Abertura das tabelas: mesmo gesto dos módulos (ponto → linha → expande) ---------- */
-@keyframes hudTableOpen {
-  0%   { opacity: 0; clip-path: inset(50% 50% 50% 50%); box-shadow: inset 0 0 0 100vmax #d8fbff; animation-timing-function: cubic-bezier(.3,.7,.2,1); }
-  8%   { opacity: 1; }
-  45%  { clip-path: inset(calc(50% - 1px) 0 calc(50% - 1px) 0); box-shadow: inset 0 0 0 100vmax rgba(140,232,250,.95); animation-timing-function: cubic-bezier(.3,.7,.2,1); }
-  86%  { clip-path: inset(0 0 0 0); box-shadow: inset 0 0 0 100vmax rgba(112,224,240,.16); animation-timing-function: linear; }
-  92%  { opacity: .85; } 96% { opacity: 1; }
-  100% { opacity: 1; clip-path: inset(-240px); }
-}
+
 @media (prefers-reduced-motion: reduce) { .table-container { animation: none !important; } }
 
 /* ---------- 3) Colocação de uma classe na tabela: "materialização" holográfica ---------- */
@@ -620,8 +593,6 @@ tr.hud-row-in td.cell-class { animation: hudCellSweep .65s cubic-bezier(.2,.8,.2
 tr.hud-row-in .class-cell-wrapper img { animation: hudAssemble .95s cubic-bezier(.2,.9,.2,1) both; animation-delay: calc(var(--hud-delay, 0s) + .1s); }
 
 /* camadas criadas por js/hud-fx.js (cada uma remove a si mesma ao terminar) */
-.hud-summon-hand { position: absolute; left: 8px; top: 6px; width: 34px; height: 34px; filter: drop-shadow(0 0 6px rgba(112,224,240,.95)); }
-.hud-summon-icon { z-index: 1; }
 .hud-lock { position: fixed; z-index: 29998; pointer-events: none; box-sizing: border-box; will-change: transform, opacity;
   background: var(--brackets); filter: drop-shadow(0 0 5px rgba(112,224,240,.95)); }
 .hud-lock::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 1px dashed rgba(112,224,240,.8); animation: hudSpin 1.4s linear infinite; }
@@ -634,7 +605,45 @@ tr.hud-row-in .class-cell-wrapper img { animation: hudAssemble .95s cubic-bezier
 html.is-shooting .hud-lock, html.is-shooting .hud-scan, html.is-shooting .hud-particle, html.is-shooting .hud-ripple, html.is-shooting .hud-summon { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .hud-lock, .hud-scan, .hud-particle { display: none !important; } }
 
-/* ---------- 4) Cursor Unova: mão-luva do mascote (azul-marinho, detalhes dourados, contorno ciano) ---------- */
-#jsCursor { width: 36px; height: 36px; image-rendering: auto; filter: drop-shadow(0 0 4px rgba(47,107,255,.9)); transition: transform 0s, filter .12s; will-change: transform; }
-#jsCursor.is-pointer { filter: drop-shadow(0 0 7px rgba(242,182,50,.95)); }
-#jsCursor.is-pressed { filter: drop-shadow(0 0 10px rgba(112,224,240,1)) brightness(1.25); }
+/* ---------- 4) Cursor: agora são cursores nativos temáticos (img/cursor-hud*.svg), definidos em css/style.css ---------- */
+
+
+/* =========================================================
+   Unova HUD — revisão 8
+   ========================================================= */
+
+/* ---------- Abertura em "janela de casa" ----------
+   O módulo chega do lado esquerdo da tela já "fechado" (de lado, como uma folha de janela vista de perfil),
+   para no lugar e a folha gira na dobradiça da esquerda até ficar aberta de frente, com um pequeno
+   balanço no final e um clarão de vidro que apaga. Só transform/opacity/filter. */
+@keyframes hudExpand {
+  0%   { opacity: 0; transform: perspective(1500px) translateX(-58vw) rotateY(88deg); filter: brightness(2.4); animation-timing-function: cubic-bezier(.2,.75,.25,1); }
+  8%   { opacity: 1; }
+  40%  { opacity: 1; transform: perspective(1500px) translateX(0) rotateY(88deg); filter: brightness(2); animation-timing-function: cubic-bezier(.35,0,.15,1); }
+  78%  { opacity: 1; transform: perspective(1500px) translateX(0) rotateY(-5deg); filter: brightness(1.3); animation-timing-function: ease-in-out; }
+  90%  { transform: perspective(1500px) translateX(0) rotateY(2deg); filter: brightness(1.08); animation-timing-function: ease-in-out; }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+/* tabelas: só a folha girando na dobradiça (sem filtro: a tabela é grande e cheia de linhas) */
+@keyframes hudTableOpen {
+  0%   { opacity: 0; transform: perspective(1500px) rotateY(88deg); animation-timing-function: cubic-bezier(.3,.7,.2,1); }
+  12%  { opacity: 1; }
+  80%  { opacity: 1; transform: perspective(1500px) rotateY(-3deg); animation-timing-function: ease-in-out; }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ---------- Classe nova na tabela: a "janela" que vem da esquerda e abre sobre a linha (criada por js/hud-fx.js) ---------- */
+.hud-win {
+  position: fixed; left: 0; top: 0; z-index: 30000; pointer-events: none; box-sizing: border-box;
+  transform-origin: 0% 50%; will-change: transform, opacity;
+  display: flex; align-items: center; gap: 14px; padding: 0 16px;
+  background: linear-gradient(135deg, rgba(20,60,200,.55), rgba(6,14,44,.94) 60%);
+  border: 1px solid var(--u-cyan); border-radius: 2px;
+  box-shadow: 0 0 22px rgba(47,107,255,.75), inset 0 0 26px rgba(112,224,240,.35);
+}
+.hud-win::before { content: ""; position: absolute; inset: -1px; background: var(--brackets); filter: drop-shadow(0 0 4px rgba(112,224,240,.9)); }
+.hud-win-icon { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: visible; }
+.hud-win-icon img { width: 46px; height: 46px; display: block; object-fit: contain; }
+.hud-win-nick { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .06em; color: var(--u-text); white-space: nowrap; text-shadow: 0 0 8px rgba(112,224,240,.6); }
+html.is-shooting .hud-win { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .hud-win { display: none !important; } }
