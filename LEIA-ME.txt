@@ -59,3 +59,9 @@ Voltar ao visual anterior: remova a linha <link ... theme-unova.css> do index.ht
 Abertura das janelas em CANUDO (aprovada na simulação): hastes finas estilo HUD (.hud-rod em css/theme-unova.css) chegam da esquerda deitadas,
 param no centro, giram para a vertical e se afastam para os lados revelando a janela. Duração: SCROLL_MS em js/hud-fx.js (2100 ms).
 Fechamento continua só apagando. A janela da classe nova (summon) mantém as folhas deslizantes.
+
+---- Revisão 13 ----
+1) Fechamento: agora é o INVERSO da abertura em canudo (as hastes voltam dos lados para o centro, giram para a horizontal e saem pela esquerda; depois o fundo se apaga).
+   Antes o fechamento disparava a abertura por engano. Tempo: CLOSE_MS em js/hud-fx.js (1400 ms).
+2) Cabeçalho: a regra que vale é a do css/theme-unova.css (linha ".header { min-height ... }"); aumentou 2 px (66 -> 68 de altura mínima e 6 -> 7 px de padding em cima e embaixo).
+   (a alteração anterior, em theme-origins.css, era sobrescrita por esta regra e foi desfeita.)

@@ -216,7 +216,7 @@
      FECHAR: as folhas voltam a fechar sobre o painel e o conjunto se apaga (sem nenhuma fatia de perfil).
      Os módulos fecham com classList.add("hidden") (display:none, instantâneo): ao ver isso o "hidden" é tirado na
      hora (antes da tela pintar), a animação roda e só no fim o "hidden" volta. Reabrir no meio cancela o fechamento. */
-  var OPEN_MS = 700, CLOSE_FADE = 220;
+  var OPEN_MS = 700;
   var BOX_SEL = ".guide-modal, .manual-modal, .leveling-modal, .freedom-modal, .fd-pass-box, .modal";
     function boxesOf(ov) {
     return Array.prototype.filter.call(ov.querySelectorAll(BOX_SEL), function (b) { return !b.parentElement.closest(BOX_SEL); });
@@ -280,43 +280,58 @@
     setTimeout(cleanup, SCROLL_MS + 400);
   }
   function openOverlay(ov) {
-    if (document.documentElement.classList.contains("is-shooting")) return;
+    if (ov.__hudClosing || document.documentElement.classList.contains("is-shooting")) return;
     boxesOf(ov).forEach(function (box, i) {
       Array.prototype.forEach.call(box.querySelectorAll(":scope > .hud-track"), function (n) { n.remove(); });
       scrollOpen(ov, box, i === 0);
     });
   }
+  /* Fechamento = o INVERSO da abertura: as hastes voltam dos lados para o centro fechando a janela, giram para a horizontal e
+     saem para a esquerda; o fundo escurecido se apaga no fim. Tempo: CLOSE_MS. */
+  var CLOSE_MS = 1400;
   function closeOverlay(ov) {
     if (ov.__hudClosing) return;
     var boxes = boxesOf(ov);
     if (!boxes.length || document.documentElement.classList.contains("is-shooting")) return;
     ov.__hudClosing = true;
-    ov.classList.remove("hidden");                       // mantém visível durante a animação
+    ov.classList.remove("hidden");                       // mantém visível durante a animação (openOverlay ignora: __hudClosing)
     ov.style.pointerEvents = "none";
-    var made = [];                                       // fechar = só apagar (nenhuma folha/linha aparece no fechamento)
-    var total = CLOSE_FADE;
-    var fade = ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: total, easing: "ease-in", fill: "both" });
-    function cleanup() {
-      ov.style.pointerEvents = "";
-      fade.cancel();
-    }
+    ov.style.animation = "none";                         // não deixa as animações CSS de abertura recomeçarem
+    boxes.forEach(function (b) { b.style.animation = "none"; b.style.transform = "none"; b.style.opacity = "1"; });
+    var oc = ov.getBoundingClientRect(), cx = oc.left + oc.width / 2, cy = oc.top + oc.height / 2;
+    var H = boxes[0].offsetHeight, W = boxes[0].offsetWidth, off = -(cx + H / 2 + 20), D = W / 2, rods = [];
+    [-1, 1].forEach(function (sg) {
+      var r = document.createElement("div");
+      r.className = "hud-rod"; r.setAttribute("data-html2canvas-ignore", "");
+      r.style.cssText = "left:" + (cx - H / 2) + "px;top:" + cy + "px;width:" + H + "px";
+      document.body.appendChild(r); rods.push(r);
+      r.animate([
+        { transform: "translateX(" + (sg * D) + "px) rotate(90deg)", opacity: 0, offset: 0 },
+        { transform: "translateX(" + (sg * D) + "px) rotate(90deg)", opacity: 1, offset: .06, easing: "cubic-bezier(.55,0,.2,1)" },
+        { transform: "translateX(0) rotate(90deg)", opacity: 1, offset: .44, easing: "cubic-bezier(.55,0,.2,1)" },
+        { transform: "translateX(0) rotate(0deg)", opacity: 1, offset: .62, easing: "cubic-bezier(.6,0,.8,.4)" },
+        { transform: "translateX(" + off + "px) rotate(0deg)", opacity: 1, offset: 1 }
+      ], { duration: CLOSE_MS, fill: "both" });
+    });
+    var clips = boxes.map(function (b) {
+      return b.animate([
+        { clipPath: "inset(0 0 0 0)", offset: 0 }, { clipPath: "inset(0 0 0 0)", offset: .06, easing: "cubic-bezier(.55,0,.2,1)" },
+        { clipPath: "inset(0 50% 0 50%)", offset: .44 }, { clipPath: "inset(0 50% 0 50%)", offset: 1 }
+      ], { duration: CLOSE_MS, fill: "both" });
+    });
+    var fade = ov.animate([{ opacity: 1 }, { opacity: 1, offset: .66 }, { opacity: 0 }], { duration: CLOSE_MS, fill: "both" });
     function finish() {
       if (!ov.__hudClosing) return;
       ov.__hudClosing = false;
-      cleanup();
       ov.__hudIgnore = true;                             // essa mutação é nossa: não reiniciar o fechamento
       ov.classList.add("hidden");
+      fade.cancel(); clips.forEach(function (c) { c.cancel(); });
+      rods.forEach(function (r) { if (r.parentNode) r.parentNode.removeChild(r); });
+      ov.style.pointerEvents = ""; ov.style.animation = "";
+      boxes.forEach(function (b) { b.style.animation = ""; b.style.transform = ""; b.style.opacity = ""; });
     }
     fade.onfinish = finish;
-    setTimeout(finish, total + 150);
-    // reaberto durante o fechamento (a animação de abertura recomeça): cancela o fechamento
-    boxes.forEach(function (b) {
-      b.addEventListener("animationstart", function once() {
-        b.removeEventListener("animationstart", once);
-        if (!ov.__hudClosing) return;
-        ov.__hudClosing = false; cleanup();
-      });
-    });
+    setTimeout(finish, CLOSE_MS + 200);
   }
   new MutationObserver(function (list) {
     for (var i = 0; i < list.length; i++) {
