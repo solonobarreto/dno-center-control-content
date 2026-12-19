@@ -355,10 +355,10 @@ html.is-shooting .btn-add-content-mini { background-color: transparent !importan
 
 /* ---------- Transições estilo J.A.R.V.I.S.: a janela "liga" como holograma ---------- */
 @keyframes hudBoot {
-  0%   { opacity: 0; clip-path: inset(50% 0 50% 0); filter: brightness(2.6) saturate(1.5); }
-  22%  { opacity: 1; clip-path: inset(50% 0 50% 0); filter: brightness(2.2); }          /* linha de luz */
-  62%  { opacity: 1; clip-path: inset(0 0 0 0);     filter: brightness(1.5); }          /* abre na vertical */
-  72%  { opacity: .78; }  80% { opacity: 1; }  88% { opacity: .9; }  100% { opacity: 1; clip-path: inset(0 0 0 0); filter: none; }
+  0%   { opacity: 0; transform: none; clip-path: inset(50% 0 50% 0); filter: brightness(2.6) saturate(1.5); }
+  22%  { opacity: 1; transform: none; clip-path: inset(50% 0 50% 0); filter: brightness(2.2); }          /* linha de luz */
+  62%  { opacity: 1; transform: none; clip-path: inset(0 0 0 0);     filter: brightness(1.5); }          /* abre na vertical */
+  72%  { opacity: .78; }  80% { opacity: 1; }  88% { opacity: .9; }  100% { opacity: 1; transform: none; clip-path: inset(0 0 0 0); filter: none; }
 }
 @keyframes hudDrop {
   0%   { opacity: 0; clip-path: inset(0 0 100% 0); filter: brightness(2); transform: translateY(-4px); }
@@ -373,9 +373,10 @@ html.is-shooting .btn-add-content-mini { background-color: transparent !importan
 @keyframes hudOverlayIn { from { opacity: 0; backdrop-filter: blur(0); } to { opacity: 1; backdrop-filter: blur(3px); } }
 
 .modal-overlay:not(.hidden) { animation: hudOverlayIn .28s ease-out both; }
-.manual-modal, .guide-modal, .modal { animation: hudBoot .55s cubic-bezier(.2,.8,.2,1) both; }
+.manual-modal, .guide-modal, .modal, .leveling-modal, .freedom-modal, .fd-pass-box { animation: hudBoot .55s cubic-bezier(.2,.8,.2,1) both; }
 .dropdown-menu, .filter-panel, .nick-popover, .region-panel { animation: hudDrop .26s cubic-bezier(.2,.8,.2,1) both; }
-.manual-modal::after, .guide-modal::after, .modal::after {            /* feixe de varredura descendo uma vez */
+.leveling-modal, .fd-pass-box { position: relative; }
+.manual-modal::after, .guide-modal::after, .modal::after, .leveling-modal::after, .freedom-modal::after, .fd-pass-box::after {            /* feixe de varredura descendo uma vez */
   content: ""; position: absolute; left: 0; right: 0; height: 2px; top: -2px; pointer-events: none; z-index: 4;
   background: linear-gradient(90deg, transparent, var(--u-cyan), transparent); filter: drop-shadow(0 0 6px var(--u-cyan));
   animation: hudScan .7s ease-out .1s 1 both;
@@ -393,9 +394,14 @@ html.is-shooting .btn-add-content-mini { background-color: transparent !importan
 .side-menu-item:hover { padding-left: calc(var(--side-item-pad, 16px) + 4px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .manual-modal, .guide-modal, .modal, .dropdown-menu, .filter-panel, .nick-popover, .region-panel,
-  .modal-overlay, .side-menu-item, .side-menu-header, .manual-modal::after, .guide-modal::after, .modal::after { animation: none !important; }
+  .manual-modal, .guide-modal, .modal, .leveling-modal, .freedom-modal, .fd-pass-box, .dropdown-menu, .filter-panel, .nick-popover, .region-panel,
+  .modal-overlay, .side-menu-item, .side-menu-header, .manual-modal::after, .guide-modal::after, .modal::after,
+  .leveling-modal::after, .freedom-modal::after, .fd-pass-box::after { animation: none !important; }
+  .manual-modal, .guide-modal, .modal, .leveling-modal, .freedom-modal, .fd-pass-box { transform: none !important; opacity: 1 !important; }
 }
+/* captura de tela (is-shooting) também corta animações: garante que nada fique fora da tela/invisível */
+html.is-shooting .manual-modal, html.is-shooting .guide-modal, html.is-shooting .modal,
+html.is-shooting .leveling-modal, html.is-shooting .freedom-modal { transform: none !important; opacity: 1 !important; }
 
 /* =========================================================
    Unova HUD — revisão 4

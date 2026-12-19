@@ -1192,6 +1192,16 @@ function refreshEventLabels() {
   document.querySelectorAll(".event-empty").forEach((el) => { el.textContent = getEventEmptyText(); });
 }
 
+// Reinicia a animação de entrada (transição HUD) a cada abertura de modal. Global: usada em mais de um DOMContentLoaded.
+function restartModalAnimation(overlay) {
+  if (!overlay) return;
+  const box = overlay.querySelector(".guide-modal, .manual-modal, .leveling-modal, .freedom-modal, .fd-pass-box");
+  if (!box) return;
+  box.style.animation = "none";
+  void box.offsetWidth; // força reflow
+  box.style.animation = "";
+}
+
 let activeGearFlyouts = [];
 let activeNickPopover = null;
 
@@ -1205,15 +1215,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Manual Modal Elements
   const manualOverlay = document.getElementById("manualOverlay");
   const closeManualBtn = document.getElementById("closeManualBtn");
-
-  // Reseta a animação CSS de slide-in para que ela rode novamente a cada abertura.
-  function restartModalAnimation(overlay) {
-    const box = overlay.querySelector(".guide-modal, .manual-modal, .leveling-modal");
-    if (!box) return;
-    box.style.animation = "none";
-    void box.offsetWidth; // força reflow
-    box.style.animation = "";
-  }
 
   // Side Menu Elements
   const menuBtn = document.getElementById("menuBtn");
