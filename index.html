@@ -11,12 +11,23 @@
   <link rel="apple-touch-icon" href="img/unova-icon-192.png?v=20261219b">
   <link rel="manifest" href="manifest.webmanifest?v=20261219b">
       <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/style.css?v=20261120">
+  <link rel="stylesheet" href="css/style.css?v=20261219f">
   <link rel="stylesheet" href="css/theme-origins.css?v=20261215">
-  <link rel="stylesheet" href="css/theme-unova.css?v=20261219e">
+  <link rel="stylesheet" href="css/theme-unova.css?v=20261219f">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 </head>
 <body>
+  <!-- Filtro usado pelo tema Unova (css/theme-unova.css, revisão 7): levanta as sombras de ícones de classe muito escuros (ex.: Dark Avenger) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="hud-lift" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feComponentTransfer>
+        <feFuncR type="gamma" amplitude="1" exponent=".42" offset=".09"/>
+        <feFuncG type="gamma" amplitude="1" exponent=".42" offset=".09"/>
+        <feFuncB type="gamma" amplitude="1" exponent=".42" offset=".09"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
 
   <!-- Header -->
   <header class="header">
@@ -416,10 +427,10 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=20261219e"></script>
+  <script src="js/app.js?v=20261219f"></script>
   <script src="js/manual.js?v=20261120"></script>
   <script src="js/freedom.js?v=20261120"></script>
-  <script src="js/hud-fx.js?v=20261219e"></script>
+  <script src="js/hud-fx.js?v=20261219f"></script>
   <script>
   // =========================================================
   // i18n — internationalisation

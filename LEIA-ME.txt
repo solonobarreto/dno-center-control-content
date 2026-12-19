@@ -8,3 +8,14 @@ Depois:  npm install  &&  npm run deploy
 
 Voltar ao visual anterior: remova a linha <link ... theme-unova.css> do index.html.
 Ícones com as cores originais (opção B): adicione class="icons-original" na tag <html>.
+
+---- Revisão 7 ----
+1) Ícones escuros (Dark Avenger): o filtro azul não deixa mais o ícone preto. js/hud-fx.js mede a luminosidade de cada ícone e
+   marca os escuros (data-dark); o filtro SVG #hud-lift (index.html) levanta as sombras antes do tom azul. Para ajustar a força,
+   mude exponent/offset do filtro no index.html (menor exponent = mais claro) e o brightness(1.35) em css/theme-unova.css.
+2) Abertura dos módulos e tabelas: nasce fechado como ponto de luz no lado esquerdo, desliza ao centro, estica em linha
+   luminosa e abre na vertical até o tamanho original (@keyframes hudExpand / hudTableOpen). O anel que "pulsava" foi removido.
+3) Colocar classe na tabela: a mão do Unova leva o ícone até a linha; ao chegar, colchetes de HUD travam no ícone, um feixe varre
+   a linha, a linha é revelada célula por célula, o ícone é "montado" como holograma e saem faíscas e anéis (js/hud-fx.js).
+4) Cursor: mãos do Unova (img/cursor-unova.svg relaxada, img/cursor-unova-point.svg apontando sobre elementos clicáveis,
+   que também acende em dourado). O cursor antigo (extra/cursor.cur) não é mais usado.

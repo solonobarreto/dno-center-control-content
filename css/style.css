@@ -3037,15 +3037,14 @@ span.rotation-boss-thumb {
 
 
 /* =========================================================
-   Cursor personalizado (arquivo extra/cursor.cur, na raiz do projeto).
-   O caminho é relativo a este CSS (css/style.css → ../extra/cursor.cur).
+   Cursor personalizado: mãos do Unova (img/cursor-unova.svg e img/cursor-unova-point.svg).
    Campos de texto continuam com o cursor de texto (I) e arrastar linhas com a mão de arrastar.
    ========================================================= */
 /* Cursor normal (seta) e cursor de clique (mãozinha). Os dois usam o mesmo arquivo; para ter
    uma imagem diferente na mãozinha, salve outro .cur em extra/ e troque só a linha --cursor-pointer. */
 :root {
-  --cursor-default: url("../extra/cursor.cur"), auto;
-  --cursor-pointer: url("../extra/cursor.cur"), pointer;
+  --cursor-default: url("../img/cursor-unova.svg") 4 5, auto;          /* mão Unova relaxada (ponta do dedo = 4,5) */
+  --cursor-pointer: url("../img/cursor-unova-point.svg") 15 3, pointer;   /* mão Unova apontando em elementos clicáveis */
 }
 
 html,
