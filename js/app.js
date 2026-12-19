@@ -2896,7 +2896,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Botão "+": a cruz é desenhada com ::before/::after, e na clonagem do html-to-image ela saía duplicada
       // (um "+" escuro deslocado por cima do outro). Durante a captura a cruz vira dois degradês no próprio fundo.
       ".btn-add-content-mini::before,.btn-add-content-mini::after{content:none!important;display:none!important}" +
-      ".btn-add-content-mini{box-shadow:none!important;background-color:var(--accent-flame)!important;" +
+      ".btn-add-content-mini{box-shadow:none!important;background-color:transparent!important;border:none!important;color:#70e0f0!important;" +
         "background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor)!important;" +
         "background-size:8px 2px,2px 8px!important;background-position:center,center!important;background-repeat:no-repeat!important}" +
       (eventsView ? ".content-face-front{visibility:hidden!important}" : ".content-face-back{visibility:hidden!important}");
@@ -4377,7 +4377,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "[data-custom-scroll]"
   ].join(",");
 
-  const BAR = 9;          // espessura da ÁREA DE CLIQUE da barra (px) — maior que a linha visível, pra facilitar arrastar com o cursor personalizado; a linha fina em si é desenhada por CSS (ver .cs-thumb-v/.cs-thumb-h)
+  const BAR = 6;          // espessura da ÁREA DE CLIQUE da barra (px) — maior que a linha visível, pra facilitar arrastar com o cursor personalizado; a linha fina em si é desenhada por CSS (ver .cs-thumb-v/.cs-thumb-h)
   const EDGE = 2;         // distância da borda do elemento (px)
   const PAGE = { page: true };   // a própria página (viewport)
   const root = document.documentElement;

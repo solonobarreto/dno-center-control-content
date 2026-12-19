@@ -294,3 +294,195 @@ html.is-shooting .btn-add-content-mini {
   background-color: rgba(47,107,255,.22) !important; color: var(--u-cyan) !important;
   border: 1px solid rgba(112,224,240,.55) !important; border-radius: 2px !important;
 }
+
+/* =========================================================
+   Unova HUD — revisão 3
+   ========================================================= */
+
+/* ---------- Scrollbars: finas em TODA a aplicação ---------- */
+html, body, * { scrollbar-width: thin; scrollbar-color: rgba(112,224,240,.55) transparent; }
+*::-webkit-scrollbar, *::-webkit-scrollbar:horizontal, *::-webkit-scrollbar:vertical { width: 3px !important; height: 3px !important; background: transparent !important; }
+*::-webkit-scrollbar-track { background: transparent !important; }
+*::-webkit-scrollbar-thumb { background: rgba(112,224,240,.55) !important; border-radius: 0 !important; box-shadow: none !important; border: none !important; }
+*::-webkit-scrollbar-thumb:hover { background: var(--u-cyan) !important; }
+*::-webkit-scrollbar-corner { background: transparent !important; }
+/* barra personalizada (cs-*): a área de clique fica invisível; só uma linha de 1px aparece */
+.cs-thumb { background: transparent !important; box-shadow: none !important; }
+.cs-thumb::after { background: var(--u-cyan) !important; opacity: .7; box-shadow: 0 0 4px rgba(112,224,240,.6); }
+.cs-thumb-v::after { width: 1px !important; }
+.cs-thumb-h::after { height: 1px !important; }
+.cs-thumb:hover::after, .cs-thumb.dragging::after { opacity: 1; width: 2px !important; box-shadow: 0 0 6px rgba(112,224,240,.9); }
+.cs-thumb-h:hover::after, .cs-thumb-h.dragging::after { width: auto !important; height: 2px !important; }
+html.cs-on .content-chips-container.cs-managed, html.cs-on .event-chips-container.cs-managed { padding-bottom: 7px; }
+
+/* ---------- Ícones de classe: menos brilho, detalhes visíveis ---------- */
+:root { --icon-filter: grayscale(1) contrast(1.45) brightness(.92) sepia(1) hue-rotate(160deg) saturate(1.7); }
+img[src*="classes/"] {
+  background: radial-gradient(circle at 50% 40%, rgba(20,50,140,.55), rgba(2,6,22,.98) 78%);
+  box-shadow: 0 0 0 1px rgba(112,224,240,.45), 0 0 6px rgba(47,107,255,.45);
+}
+.class-cell-wrapper img, .class-cell-wrapper img:hover { box-shadow: 0 0 0 1px rgba(112,224,240,.45), 0 0 6px rgba(47,107,255,.45) !important; background: radial-gradient(circle at 50% 40%, rgba(20,50,140,.55), rgba(2,6,22,.98) 78%) !important; }
+.class-cell-wrapper img:hover { box-shadow: 0 0 0 1px var(--u-gold), 0 0 8px rgba(242,182,50,.55) !important; }
+html.icons-original .class-cell-wrapper img, html.icons-original img[src*="classes/"] { filter: saturate(1.1) contrast(1.1) !important; }
+
+/* ---------- Botão "+" principal: compacto ---------- */
+.btn-add { height: 24px !important; min-width: 30px !important; padding: 0 8px !important; font-size: 15px; line-height: 1;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); filter: drop-shadow(0 0 5px rgba(242,182,50,.5)); }
+
+/* ---------- Mini "+" (conteúdo) e escudo (equipamento): sem borda, sem preenchimento, à frente do ícone ---------- */
+.class-cell-wrapper { overflow: visible !important; }
+.btn-add-content-mini, .btn-gear-mini {
+  background: transparent !important; border: none !important; box-shadow: none !important; border-radius: 0 !important;
+  width: 14px; height: 14px; z-index: 6; color: var(--u-cyan);
+  filter: drop-shadow(0 0 3px rgba(2,6,22,1)) drop-shadow(0 0 4px rgba(112,224,240,.6));
+}
+.btn-add-content-mini { top: -9px; right: -12px; }
+.btn-gear-mini { bottom: -9px; right: -12px; color: var(--u-gold); }
+.btn-add-content-mini::before { width: 9px; height: 2px; } .btn-add-content-mini::after { width: 2px; height: 9px; }
+.btn-gear-mini svg { width: 12px; height: 12px; }
+.btn-add-content-mini:hover, .btn-gear-mini:hover { background: transparent !important; transform: scale(1.25); color: var(--u-gold); filter: drop-shadow(0 0 5px rgba(242,182,50,.9)); }
+html.is-shooting .btn-add-content-mini { background-color: transparent !important; border: none !important; }
+
+/* ---------- Botão Discord ---------- */
+.btn-discord {
+  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 28px; margin: 0 8px 0 0; flex: none;
+  color: #8fb4ff; border: 1px solid var(--u-line); background: linear-gradient(180deg, rgba(47,107,255,.18), rgba(5,12,40,.9));
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  transition: color .2s, background .2s, filter .2s; cursor: var(--cursor-pointer, pointer);
+}
+.btn-discord svg { width: 17px; height: 17px; }
+.btn-discord:hover { color: #fff; background: linear-gradient(180deg, rgba(88,101,242,.75), rgba(47,107,255,.35)); filter: drop-shadow(0 0 7px rgba(88,101,242,.9)); }
+
+/* ---------- Transições estilo J.A.R.V.I.S.: a janela "liga" como holograma ---------- */
+@keyframes hudBoot {
+  0%   { opacity: 0; clip-path: inset(50% 0 50% 0); filter: brightness(2.6) saturate(1.5); }
+  22%  { opacity: 1; clip-path: inset(50% 0 50% 0); filter: brightness(2.2); }          /* linha de luz */
+  62%  { opacity: 1; clip-path: inset(0 0 0 0);     filter: brightness(1.5); }          /* abre na vertical */
+  72%  { opacity: .78; }  80% { opacity: 1; }  88% { opacity: .9; }  100% { opacity: 1; clip-path: inset(0 0 0 0); filter: none; }
+}
+@keyframes hudDrop {
+  0%   { opacity: 0; clip-path: inset(0 0 100% 0); filter: brightness(2); transform: translateY(-4px); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0);    filter: none;          transform: none; }
+}
+@keyframes hudItemIn {
+  0%   { opacity: 0; transform: translateX(-14px); filter: brightness(2.4); }
+  60%  { opacity: 1; filter: brightness(1.4); }
+  72%  { opacity: .7; } 100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes hudScan { 0% { top: -2px; opacity: 0; } 12% { opacity: .9; } 100% { top: 100%; opacity: 0; } }
+@keyframes hudOverlayIn { from { opacity: 0; backdrop-filter: blur(0); } to { opacity: 1; backdrop-filter: blur(3px); } }
+
+.modal-overlay:not(.hidden) { animation: hudOverlayIn .28s ease-out both; }
+.manual-modal, .guide-modal, .modal { animation: hudBoot .55s cubic-bezier(.2,.8,.2,1) both; }
+.dropdown-menu, .filter-panel, .nick-popover, .region-panel { animation: hudDrop .26s cubic-bezier(.2,.8,.2,1) both; }
+.manual-modal::after, .guide-modal::after, .modal::after {            /* feixe de varredura descendo uma vez */
+  content: ""; position: absolute; left: 0; right: 0; height: 2px; top: -2px; pointer-events: none; z-index: 4;
+  background: linear-gradient(90deg, transparent, var(--u-cyan), transparent); filter: drop-shadow(0 0 6px var(--u-cyan));
+  animation: hudScan .7s ease-out .1s 1 both;
+}
+/* menu lateral: desliza com um "snap" de energia e os itens acendem em sequência */
+.side-menu-overlay:not(.hidden) .side-menu { transition: transform .45s cubic-bezier(.16,.9,.2,1), box-shadow .45s; }
+.side-menu-overlay:not(.hidden) .side-menu-item, .side-menu-overlay:not(.hidden) .side-menu-header { animation: hudItemIn .42s ease-out both; }
+.side-menu-overlay:not(.hidden) .side-menu-item:nth-child(1) { animation-delay: .18s; }
+.side-menu-overlay:not(.hidden) .side-menu-item:nth-child(2) { animation-delay: .24s; }
+.side-menu-overlay:not(.hidden) .side-menu-item:nth-child(3) { animation-delay: .30s; }
+.side-menu-overlay:not(.hidden) .side-menu-item:nth-child(4) { animation-delay: .36s; }
+.side-menu-overlay:not(.hidden) .side-menu-item:nth-child(5) { animation-delay: .42s; }
+.side-menu-overlay:not(.hidden) .side-menu-item:nth-child(n+6) { animation-delay: .48s; }
+.side-menu-item { transition: background .2s, color .2s, padding-left .2s; }
+.side-menu-item:hover { padding-left: calc(var(--side-item-pad, 16px) + 4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .manual-modal, .guide-modal, .modal, .dropdown-menu, .filter-panel, .nick-popover, .region-panel,
+  .modal-overlay, .side-menu-item, .side-menu-header, .manual-modal::after, .guide-modal::after, .modal::after { animation: none !important; }
+}
+
+/* =========================================================
+   Unova HUD — revisão 4
+   ========================================================= */
+
+/* ---------- Trocar classe (⇄): no topo da célula, ao lado esquerdo do "×" de remover ---------- */
+.btn-switch-class {
+  left: auto !important; bottom: auto !important; top: 4px; right: 22px; transform: none !important; z-index: 3;
+  padding: 2px 3px; font-size: 14px; line-height: 1; color: var(--u-faint); opacity: .85;
+}
+.btn-switch-class:hover { transform: scale(1.2) !important; color: var(--u-gold); opacity: 1; text-shadow: 0 0 8px rgba(242,182,50,.7); }
+
+/* ---------- Ícones de classe: alta definição, menos brilho interno ----------
+   Antes: brightness 1.25 + saturate 2.8 estouravam os canais e apagavam os traços finos.
+   Agora: contraste maior, luminosidade menor e saturação moderada; sem halo (drop-shadow). O anel ao redor não muda. */
+:root { --icon-filter: grayscale(1) contrast(1.5) brightness(.82) sepia(1) hue-rotate(163deg) saturate(2.1); }
+
+/* =========================================================
+   Unova HUD — revisão 5: animações de ações (J.A.R.V.I.S.)
+   ========================================================= */
+
+/* botão "+" (adicionar classe): ainda menor */
+.btn-add { height: 18px !important; min-width: 22px !important; padding: 0 5px !important; font-size: 12px !important;
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); filter: drop-shadow(0 0 4px rgba(242,182,50,.5)); }
+
+/* nova classe: a linha "liga" e o ícone sobe como um reator (anel girando + escala) */
+@keyframes hudRowIn {
+  0%   { opacity: 0; transform: translateX(-18px); filter: brightness(2.8); }
+  40%  { opacity: 1; filter: brightness(1.7); }
+  55%  { opacity: .7; } 70% { opacity: 1; }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes hudRowGlow {
+  0%   { box-shadow: inset 0 0 0 0 rgba(112,224,240,0); }
+  30%  { box-shadow: inset 0 0 34px 2px rgba(112,224,240,.55); }
+  100% { box-shadow: inset 0 0 0 0 rgba(112,224,240,0); }
+}
+@keyframes hudReactor {
+  0%   { opacity: 0; transform: scale(.15) rotate(-200deg); }
+  55%  { opacity: 1; transform: scale(1.14) rotate(8deg); }
+  100% { opacity: 1; transform: none; }
+}
+tr.hud-row-in td { animation: hudRowIn .6s cubic-bezier(.2,.8,.2,1) both; }
+tr.hud-row-in td.cell-class { animation: hudRowIn .6s cubic-bezier(.2,.8,.2,1) both, hudRowGlow .9s ease-out both; }
+tr.hud-row-in .class-cell-wrapper img { animation: hudReactor .8s cubic-bezier(.2,.9,.2,1) .12s both; }
+
+/* conteúdo aplicado: o chip "materializa" da esquerda com um clarão */
+@keyframes hudChipIn {
+  0%   { opacity: 0; transform: scaleX(.08); filter: brightness(3); }
+  50%  { opacity: 1; transform: scaleX(1.03); filter: brightness(1.8); }
+  64%  { opacity: .6; } 80% { opacity: 1; }
+  100% { transform: none; filter: none; }
+}
+.content-chip.hud-chip-in, .event-chip.hud-chip-in { transform-origin: left center; animation: hudChipIn .45s cubic-bezier(.2,.8,.2,1) both; }
+
+/* conteúdo concluído: pulso verde em anel */
+@keyframes hudDone {
+  0%   { box-shadow: 0 0 0 0 rgba(53,240,176,.9), inset 0 0 18px rgba(53,240,176,.8); filter: brightness(1.8); }
+  100% { box-shadow: 0 0 0 12px rgba(53,240,176,0), inset 0 0 12px rgba(53,240,176,.12); filter: none; }
+}
+.content-chip.hud-done-pulse, .event-chip.hud-done-pulse { animation: hudDone .7s ease-out; }
+
+/* equipamento: o balão Set/Weap é "escaneado" da esquerda para a direita */
+@keyframes hudBubbleIn {
+  0%   { opacity: 0; clip-path: inset(0 100% 0 0); filter: brightness(2.4); }
+  60%  { opacity: 1; clip-path: inset(0 0 0 0); filter: brightness(1.5); }
+  72%  { opacity: .65; } 86% { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); filter: none; }
+}
+.gear-bubble.hud-bubble-in { animation: hudBubbleIn .5s ease-out both; }
+
+/* menus de equipamento e de conteúdo: descem como painéis holográficos, itens acendem em sequência */
+.gear-flyout-menu, .content-dropdown-mini { animation: hudDrop .26s cubic-bezier(.2,.8,.2,1) both; }
+.gear-flyout-item, .content-item-mini { animation: hudItemIn .32s ease-out both; }
+.gear-flyout-item:nth-child(2), .content-item-mini:nth-child(2) { animation-delay: .04s; }
+.gear-flyout-item:nth-child(3), .content-item-mini:nth-child(3) { animation-delay: .08s; }
+.gear-flyout-item:nth-child(4), .content-item-mini:nth-child(4) { animation-delay: .12s; }
+.gear-flyout-item:nth-child(n+5), .content-item-mini:nth-child(n+5) { animation-delay: .16s; }
+.gear-enhance-btn { animation: hudItemIn .3s ease-out both; }
+.gear-enhance-btn:nth-child(4n+2) { animation-delay: .03s; } .gear-enhance-btn:nth-child(4n+3) { animation-delay: .06s; } .gear-enhance-btn:nth-child(4n) { animation-delay: .09s; }
+
+/* abertura da aplicação: as tabelas "ligam" uma vez */
+.table-container { animation: hudBoot .7s cubic-bezier(.2,.8,.2,1) .1s both; }
+
+/* captura de tela e quem prefere menos movimento: sem animações */
+html.is-shooting *, html.is-shooting *::before, html.is-shooting *::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  tr.hud-row-in td, tr.hud-row-in .class-cell-wrapper img, .hud-chip-in, .hud-done-pulse, .gear-bubble.hud-bubble-in,
+  .gear-flyout-menu, .content-dropdown-mini, .gear-flyout-item, .content-item-mini, .gear-enhance-btn, .table-container { animation: none !important; }
+}
